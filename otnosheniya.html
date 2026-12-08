@@ -316,6 +316,110 @@
   .planet b{color:var(--rose-deep)}
   .dg-card{background:linear-gradient(160deg,rgba(255,226,232,.11),rgba(255,226,232,.04));border-color:rgba(235,178,187,.4);box-shadow:0 24px 70px -40px rgba(240,176,186,.45)}
   .contact a,footer a{color:var(--accent)!important}
+
+  /* ══════ v4 · 08.12 · доводка ══════ */
+  /* кнопки: ровные, по центру, сатиновые */
+  .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:.5rem;line-height:1.25;
+    min-height:54px;padding:.9rem 1.9rem;border-radius:6px;letter-spacing:.01em;white-space:normal}
+  .btn-primary{background:linear-gradient(180deg,#EEC27F 0%,#D6A05A 52%,#BC8644 100%);color:#2A1706;font-weight:700;
+    border:1px solid rgba(250,214,160,.6);box-shadow:0 12px 30px -16px rgba(217,160,102,.75),inset 0 1px 0 rgba(255,240,214,.6)}
+  .btn-primary:hover{filter:brightness(1.06);transform:translateY(-2px)}
+  .btn-ghost{border:1px solid rgba(237,230,221,.28);background:rgba(237,230,221,.03)}
+  .nav-cta{min-height:0;padding:.5rem 1rem;border-radius:5px}
+  @media(max-width:560px){
+    .cta-row{flex-direction:column;align-items:stretch}
+    .cta-row .btn{width:100%}
+    .center .cta-row,.hero .cta-row{align-items:center}
+    .center .cta-row .btn,.hero .cta-row .btn,.hero .rel-cta{width:100%;max-width:400px}
+  }
+  /* кнопка «Астропсихология отношений» */
+  .hero-rel{margin-top:1rem}
+  a.rel-cta{display:grid!important;grid-template-columns:1fr auto;grid-template-areas:"kick arr" "title title";align-items:center;
+    column-gap:1rem;row-gap:.35rem;text-align:left;padding:1rem 1.25rem 1.1rem 1.4rem;border-radius:6px;min-width:min(100%,380px);
+    background:linear-gradient(135deg,#3A2427 0%,#5A3739 55%,#3E2629 100%)!important;border:1px solid rgba(214,160,146,.5)!important;
+    box-shadow:0 14px 36px -18px rgba(170,104,96,.75),inset 0 1px 0 rgba(255,222,210,.12)!important;animation:none!important;overflow:hidden}
+  a.rel-cta .rc-kick{grid-area:kick;font-family:var(--sans);font-size:.64rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;
+    color:#EBB8A8;display:flex;align-items:center;gap:.6rem;animation:rcKick 3.2s ease-in-out infinite}
+  a.rel-cta .rc-dot{width:6px;height:6px;border-radius:50%;background:#F4C0AE;animation:rcPulse 2.4s ease-out infinite}
+  a.rel-cta .rc-title{grid-area:title;font-family:var(--sans);font-weight:800;font-size:clamp(1rem,4.5vw,1.16rem);letter-spacing:-.005em;
+    color:#FCEDE6;line-height:1.2;white-space:nowrap}
+  a.rel-cta .rc-arr{grid-area:arr;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    border:1px solid rgba(240,190,176,.45);color:#F6D5CA;font-size:.9rem;transition:transform .25s,background .25s}
+  a.rel-cta:hover .rc-arr{transform:translateX(3px);background:rgba(240,190,176,.16)}
+  a.rel-cta::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;pointer-events:none;
+    background:linear-gradient(100deg,transparent,rgba(255,232,222,.16),transparent);animation:rcSheen 6s ease-in-out infinite}
+  @keyframes rcPulse{0%{box-shadow:0 0 0 0 rgba(244,192,174,.65)}70%{box-shadow:0 0 0 9px rgba(244,192,174,0)}100%{box-shadow:0 0 0 0 rgba(244,192,174,0)}}
+  @keyframes rcKick{0%,100%{text-shadow:0 0 0 rgba(244,180,160,0)}50%{text-shadow:0 0 10px rgba(244,180,160,.55)}}
+  @keyframes rcSheen{0%{left:-60%}35%,100%{left:130%}}
+  @media(max-width:340px){a.rel-cta .rc-title{white-space:normal}}
+  @media(prefers-reduced-motion:reduce){a.rel-cta::after,a.rel-cta .rc-dot,a.rel-cta .rc-kick{animation:none}}
+  /* шапка на телефоне: лого, имя, «Записаться», меню — всё помещается */
+  .nav-social{display:none}
+  @media(max-width:600px){
+    .nav-actions .nav-ico{display:none}
+    .nav-inner{gap:.5rem;padding:0 14px}
+    .nav-brand{gap:9px;min-width:0}
+    .nav-brand .wm{font-size:.95rem}
+    .nav-cta{padding:.48rem .8rem;font-size:.8rem}
+    .nav-toggle{flex:0 0 40px}
+    .nav-social{display:flex;gap:.6rem;width:100%;padding:.9rem 0 .2rem}
+    .nav-links .nav-social a{flex:1;justify-content:center;gap:.5rem;border:1px solid var(--hairline-2);border-radius:8px;
+      padding:.7rem .4rem;font-size:.9rem;color:var(--ink)}
+    .nav-links .nav-social a::after{content:none}
+    .nav-social svg{width:16px;height:16px;fill:currentColor}
+  }
+  @media(max-width:360px){.nav-brand .wm .np{display:none}.nav-logo{width:28px;height:28px}}
+  @media(max-width:780px){.nav-links a.nav-rel{justify-content:flex-start;gap:.65rem}.nav-links a.nav-rel::after{margin-left:auto}}
+  .vp-i{display:block;position:relative;padding-left:1rem;line-height:1.5;margin:.15rem 0}
+  .vp-i::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--tc,var(--accent))}
+  /* «Свернуть» внутри раскрытых блоков */
+  .fold-close{display:flex;align-items:center;gap:.5rem;margin:1.4rem auto .2rem;background:transparent;cursor:pointer;
+    border:1px solid var(--hairline-2);color:var(--muted);border-radius:999px;padding:.55rem 1.25rem;font:600 .86rem/1 var(--sans);
+    transition:color .2s,border-color .2s}
+  .fold-close:hover{color:var(--ink);border-color:var(--accent)}
+  .rcard .fold-close{border-color:rgba(var(--tcr),.5);color:var(--tci)}
+  /* «Читать дальше» */
+  details.more-d{border:0;padding:0;margin:.4rem 0 1rem}
+  details.more-d>summary{display:inline-flex;gap:.5rem;align-items:center;color:var(--accent);font-weight:600;font-size:.95rem;padding:.3rem 0}
+  details.more-d>summary::after{content:"↓";transition:transform .25s}
+  details.more-d[open]>summary::after{transform:rotate(180deg)}
+  details.more-d[open]>summary{margin-bottom:.6rem}
+  details.more-d .answer{padding:0}
+  /* список с точками */
+  .dots{list-style:none;margin:.5rem 0 1.2rem;padding:0}
+  .dots li{position:relative;padding:.6rem 0 .6rem 1.35rem;border-bottom:1px solid rgba(var(--tcr,217,160,102),.14);color:#CFC8C0;line-height:1.6}
+  .dots li:last-child{border-bottom:0}
+  .dots li::before{content:"";position:absolute;left:.1rem;top:1.18em;width:7px;height:7px;border-radius:50%;
+    background:var(--tc,var(--accent));box-shadow:0 0 10px rgba(var(--tcr,217,160,102),.6)}
+  .dots li>b{display:block;color:var(--ink);margin-bottom:.1rem}
+  .dots.flat li>b{display:inline}
+  .sub-h{font-family:var(--sans);font-weight:700;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--tci,var(--accent));margin:1.8rem 0 .5rem}
+  .answer>.sub-h:first-child{margin-top:.2rem}
+  .focus-note{margin:1.6rem 0 1rem;padding:1.1rem 1.2rem;border-radius:10px;border:1px solid rgba(var(--tcr,217,160,102),.35);
+    background:rgba(var(--tcr,217,160,102),.07)}
+  .focus-note .sub-h{margin-top:0}
+  .focus-note p:last-child{margin-bottom:0}
+  /* карточки разборов: подзаголовок с новой строки, больше воздуха */
+  .rcard h3 .qt{display:block;margin-top:.4rem;font-size:.74em;line-height:1.3}
+  .rcard .def{margin-bottom:.75rem}
+  .rcard .answer .term{position:relative;padding-left:1.35rem;margin-top:1.5rem}
+  .rcard .answer .term::before{content:"";position:absolute;left:.1rem;top:.5em;width:7px;height:7px;border-radius:50%;
+    background:var(--tc);box-shadow:0 0 10px rgba(var(--tcr),.7)}
+  .rcard .answer .term+.def{padding-left:1.35rem}
+  @media(max-width:560px){
+    .rcard{padding:1.4rem 1.15rem 1.3rem 1.25rem}
+    .rcard h3{font-size:1.42rem}
+    .rhook{font-size:1.14rem}
+    .rcard .def,.dots li{font-size:.97rem;line-height:1.66}
+    .rcard .answer .term{font-size:1.04rem}
+  }
+
+  /* розовое золото — сатин, без вспышки */
+  .btn-primary{background:linear-gradient(180deg,#F3D0D3 0%,#DDA3AC 52%,#C58690 100%);color:#2A0F19;font-weight:700;
+    border:1px solid rgba(255,228,232,.65);box-shadow:0 12px 30px -16px rgba(230,150,165,.8),inset 0 1px 0 rgba(255,246,247,.75)}
+  .btn-primary:hover{filter:brightness(1.05);box-shadow:0 16px 40px -16px rgba(240,170,185,.85),inset 0 1px 0 rgba(255,246,247,.75)}
+  .nav-cta.btn-primary{min-height:0}
 </style>
 </head>
 <body>
@@ -334,6 +438,7 @@
       <a href="#choose">Выбор</a>
       <a href="#faq">Вопросы</a>
       <a class="nav-cta-mob" href="#contact" style="display:none">Записаться</a>
+      <div class="nav-social"><a href="https://t.me/pathoftransformation"><svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>Telegram</a><a href="https://vk.ru/pathoftransformation"><svg viewBox="0 0 24 24"><path d="M13.16 18.94c-6.29 0-9.87-4.31-10.02-11.48h3.15c.1 5.26 2.42 7.49 4.25 7.95V7.46h2.97v4.54c1.81-.19 3.71-2.25 4.35-4.54h2.97c-.49 2.82-2.55 4.88-4.02 5.73 1.47.69 3.81 2.49 4.7 5.75h-3.27c-.69-2.16-2.43-3.83-4.73-4.05v4.05h-.35z"/></svg>ВКонтакте</a></div>
     </div>
     <div class="nav-actions">
       <a class="nav-ico" href="https://t.me/pathoftransformation" aria-label="Telegram-канал"><svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg></a>
@@ -349,7 +454,7 @@
   <div class="hero-bg" id="herobg"></div>
   <div class="hero-vignette"></div>
   <div class="wrap">
-    <div class="hero-art"><svg viewBox="0 0 600 420" role="img" aria-label="Две карты, которые встретились" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto;position:relative;z-index:2">
+    <div class="hero-art"><svg viewBox="0 0 600 420" role="img" aria-label="2 карты, которые встретились" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto;position:relative;z-index:2">
       <defs>
         <radialGradient id="ra" cx="40%" cy="45%" r="60%"><stop offset="0" stop-color="#F6C9C6" stop-opacity=".95"/><stop offset=".6" stop-color="#E3A3AC" stop-opacity=".55"/><stop offset="1" stop-color="#C98592" stop-opacity="0"/></radialGradient>
         <radialGradient id="rb" cx="60%" cy="45%" r="60%"><stop offset="0" stop-color="#F9DCC8" stop-opacity=".95"/><stop offset=".6" stop-color="#E7B39B" stop-opacity=".5"/><stop offset="1" stop-color="#D0957F" stop-opacity="0"/></radialGradient>
@@ -399,7 +504,7 @@
 <div class="sep">✦</div>
 <section>
   <div class="wrap reveal">
-    <p class="eyebrow">три природы</p>
+    <p class="eyebrow">3 природы</p>
     <h2>Что вы такое друг для друга?</h2>
     <p>Между двумя людьми всегда больше, чем видно со стороны. <b>Притяжение, которое не объяснить логикой.</b> Ссора, которая повторяется слово в слово. Тепло, ради которого прощаешь всё остальное. У этого есть устройство — <b>и его можно увидеть.</b></p>
     <p class="term">Ваша природа.</p>
@@ -415,7 +520,7 @@
 <!-- ENTRIES -->
 <section id="entries">
   <div class="wrap reveal">
-    <p class="eyebrow">два входа</p>
+    <p class="eyebrow">2 входа</p>
     <h2>Для свежей встречи — и для отношений с историей</h2>
     <p class="muted">Обе работы глубокие. Просто они для разных этапов.</p>
 
@@ -451,7 +556,7 @@
           <p class="def planet"><b>То тёплый, то пропадает</b> — как выглядит его тревога и что помогает ему не исчезать.</p>
           <p class="def planet"><b>Тянет со свадьбой</b> — почему так и что для него важно почувствовать рядом с вами.</p>
           <p class="def">И главное — <b>с чего начать уже сейчас</b> и куда идти дальше.</p>
-          <p class="def muted" style="margin-top:1rem">Формат: <b>подкаст из трёх частей, примерно по 15 минут</b> (около 45 минут вместе), и PDF «Ваш код взаимности».</p>
+          <p class="def muted" style="margin-top:1rem">Формат: <b>подкаст из 3 частей, по ≈15 минут</b> (≈45 минут вместе), и PDF «Ваш код взаимности».</p>
           <div class="rprice"><span class="pl-name">Код взаимности</span><span class="pl-p">5&nbsp;000&nbsp;₽</span></div>
         </div>
       </details>
@@ -488,7 +593,7 @@
           <p class="def">Где именно проходит линия разлома и почему вы спотыкаетесь об одно и то же. Не «кто виноват», а где предохранитель — и как его не выжигать.</p>
           <p class="term">Конкретные ключи — что говорить и делать.</p>
           <p class="def">Не только понимание, но и буквальные скрипты: как говорить друг с другом так, чтобы слышать, и <b>золотые правила именно вашей пары</b>.</p>
-          <p class="def muted" style="margin-top:1rem">Формат: <b>не меньше двух часов подкаст-разбора</b> по модулям и <b>целая Книга о вашей паре</b>.</p>
+          <p class="def muted" style="margin-top:1rem">Формат: <b>не меньше 2 часов подкаст-разбора</b> по модулям и <b>целая Книга о вашей паре</b>.</p>
           <div class="rprice"><span class="pl-name">Синастрия</span><span class="pl-p">18&nbsp;000&nbsp;₽</span></div>
         </div>
       </details>
@@ -500,7 +605,7 @@
 <section>
   <div class="wrap reveal">
     <p class="eyebrow">чем отличаются</p>
-    <h2>Не «лёгкая» и «полная» версии.<br>Два разных вопроса для разных этапов.</h2>
+    <h2>Не «лёгкая» и «полная» версии.<br>2 разных вопроса для разных этапов.</h2>
     <div class="cmp-wrap">
     <table class="cmp">
       <thead><tr><th></th><th>Код взаимности</th><th>Синастрия</th></tr></thead>
@@ -511,7 +616,7 @@
         <tr><td>Что нужно</td><td>ваше точное время рождения; время партнёра желательно, без него — его дата</td><td>точное время рождения обоих</td></tr>
         <tr><td>Участие второго</td><td>не нужно</td><td>не обязательно; этичнее — с его согласия</td></tr>
         <tr><td>Что получаете</td><td>его природу и то, как он влияет на вас, вас в любви, ваш клей, сверку, ключи</td><td>совпадаете ли вы по сценарию, как влияете на деньги друг друга, дом, дети, события, механику ссор, ключи обоим</td></tr>
-        <tr><td>Формат</td><td>три подкаста примерно по 15 минут (около 45 минут) и PDF</td><td>не меньше двух часов подкаста и Книга о вашей паре</td></tr>
+        <tr><td>Формат</td><td>3 подкаста по ≈15 минут (≈45 минут) и PDF</td><td>не меньше 2 часов подкаста и Книга о вашей паре</td></tr>
         <tr><td>Стоимость</td><td>5&nbsp;000&nbsp;₽</td><td>18&nbsp;000&nbsp;₽</td></tr>
       </tbody>
     </table>
@@ -559,7 +664,7 @@
     <div class="card">
       <h3>Чего здесь нет</h3>
       <ul class="nolist">
-        <li><b>Приворотов</b>, «верну за три дня» и «сделаю так, чтобы полюбил».</li>
+        <li><b>Приворотов</b>, «верну за 3 дня» и «сделаю так, чтобы полюбил».</li>
         <li><b>Советов, как манипулировать</b>, вызывать ревность или удерживать любой ценой. Никаких игр и токсичных приёмов.</li>
         <li><b>Приговоров</b> — ни «так суждено», ни «у вас ничего не выйдет».</li>
         <li><b>Ярлыков живым людям.</b> Говорим о поступках, а не о диагнозах.</li>
@@ -582,10 +687,10 @@
     <details><summary>Скажите прямо: он мой или нет? <span class="plus">+</span></summary><div class="answer">Код взаимности как раз про это — насколько это ваше. Я покажу, где вы сходитесь легко, где придётся вкладываться, а где расходитесь. А решение всегда за вами: карта не заменяет глаза, поэтому сверяйтесь с его делами.</div></details>
     <details><summary>Почему не сразу синастрия? <span class="plus">+</span></summary><div class="answer">Синастрия даёт очень много — но ей нужна история пары. Если вы только начинаете, она покажет <b>потенциал и предполагаемый сценарий</b>, а не вашу реальную жизнь вместе: как вы обходитесь с деньгами, кто вы друг для друга в разных сферах — об этом рано судить. Разбирать всё это, когда вы познакомились на прошлой неделе, — преждевременно. На старте важнее понять, ваше ли это. А когда отношения наберут глубину, <b>синастрия раскроет их целиком</b>.</div></details>
     <details><summary>А если окажется, что он не может дать мне главного? <span class="plus">+</span></summary><div class="answer">Так бывает: человек <b>от природы не может дать</b> то, в чём у вас очень большая потребность. Не потому что не хочет — так он устроен. Тогда синастрия вряд ли добавит ясности, и я скажу об этом прямо. Честнее сначала понять, <b>чего хотите вы сами и почему выбираете именно так</b>, — и это уже путь к себе, через натальную карту.</div></details>
-    <details><summary>Если потом пойду в синастрию — начинать заново и платить заново? <span class="plus">+</span></summary><div class="answer">Нет. Всё, что вы рассказали, <b>переходит в синастрию без повторных вопросов</b>. А если вы идёте в синастрию в течение двух недель после Кода взаимности, <b>его стоимость вычитается</b> из синастрии.</div></details>
+    <details><summary>Если потом пойду в синастрию — начинать заново и платить заново? <span class="plus">+</span></summary><div class="answer">Нет. Всё, что вы рассказали, <b>переходит в синастрию без повторных вопросов</b>. А если вы идёте в синастрию в течение 2 недель после Кода взаимности, <b>его стоимость вычитается</b> из синастрии.</div></details>
     <details><summary>Можно сделать синастрию без его участия? <span class="plus">+</span></summary><div class="answer">Да. Синастрию можно сделать и для себя одной: второму человеку не обязательно слушать разбор. Но этичнее, когда он знает и не против. Время рождения обоих нужно точное.</div></details>
     <details><summary>Можно прийти мужчине? <span class="plus">+</span></summary><div class="answer">Да. Код взаимности и синастрия одинаково работают для женщин и для мужчин.</div></details>
-    <details><summary>Засчитывается ли диагностика в Код взаимности? <span class="plus">+</span></summary><div class="answer">Нет. Это две разные работы. Если не знаете, с чего начать, — <a href="index.html#diagnostika" style="color:var(--accent)">диагностика</a> поможет выбрать вход.</div></details>
+    <details><summary>Засчитывается ли диагностика в Код взаимности? <span class="plus">+</span></summary><div class="answer">Нет. Это 2 разные работы. Если не знаете, с чего начать, — <a href="index.html#diagnostika" style="color:var(--accent)">диагностика</a> поможет выбрать вход.</div></details>
     <p class="contact" style="margin-top:2rem">Другие вопросы о формате и цене — <a href="index.html#faq">на главной →</a> или просто напишите мне.</p>
   </div>
 </section>
@@ -672,6 +777,26 @@
     document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
     setTimeout(revealAll,2500);
   }else{ revealAll(); }
+})();
+</script>
+
+<script>
+(function(){
+  var navh=function(){var n=document.querySelector('.nav');return n?n.offsetHeight:64};
+  document.querySelectorAll('details').forEach(function(d){
+    if(d.classList.contains('pick-d'))return;
+    var box=d.querySelector(':scope > .answer');
+    if(!box||box.textContent.length<420)return;
+    var b=document.createElement('button');b.type='button';b.className='fold-close';
+    b.innerHTML='Свернуть <span aria-hidden="true">↑</span>';
+    b.addEventListener('click',function(){
+      var s=d.querySelector('summary');d.open=false;
+      var top=s.getBoundingClientRect().top;
+      if(top<navh()||top>window.innerHeight*.7){window.scrollTo({top:window.scrollY+top-navh()-18,behavior:'smooth'});}
+      s.focus({preventScroll:true});
+    });
+    box.appendChild(b);
+  });
 })();
 </script>
 </body>

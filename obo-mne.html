@@ -411,6 +411,145 @@
   .split2 .st{font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--accent);margin-bottom:.3rem}
   .split2 p{margin:0}
   @media (max-width:620px){.split2{grid-template-columns:1fr}}
+
+  .me-story h3.chap{font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(1.45rem,3vw,1.8rem);color:var(--accent);
+    margin:2.8rem 0 1.1rem;line-height:1.25}
+  .me-story h3.chap::before{content:"✦";display:block;font-family:var(--sans);font-style:normal;font-size:.8rem;letter-spacing:.3em;opacity:.6;margin-bottom:.6rem}
+  .here{margin:1.6rem 0;padding:1.4rem 1.5rem;border-radius:12px;border:1px solid rgba(217,160,102,.28);
+    background:linear-gradient(160deg,rgba(217,160,102,.10),rgba(217,160,102,0) 60%),var(--surface)}
+  .here p:last-child{margin-bottom:0}
+
+  /* ══════ v4 · 08.12 · доводка ══════ */
+  /* кнопки: ровные, по центру, сатиновые */
+  .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:.5rem;line-height:1.25;
+    min-height:54px;padding:.9rem 1.9rem;border-radius:6px;letter-spacing:.01em;white-space:normal}
+  .btn-primary{background:linear-gradient(180deg,#EEC27F 0%,#D6A05A 52%,#BC8644 100%);color:#2A1706;font-weight:700;
+    border:1px solid rgba(250,214,160,.6);box-shadow:0 12px 30px -16px rgba(217,160,102,.75),inset 0 1px 0 rgba(255,240,214,.6)}
+  .btn-primary:hover{filter:brightness(1.06);transform:translateY(-2px)}
+  .btn-ghost{border:1px solid rgba(237,230,221,.28);background:rgba(237,230,221,.03)}
+  .nav-cta{min-height:0;padding:.5rem 1rem;border-radius:5px}
+  @media(max-width:560px){
+    .cta-row{flex-direction:column;align-items:stretch}
+    .cta-row .btn{width:100%}
+    .center .cta-row,.hero .cta-row{align-items:center}
+    .center .cta-row .btn,.hero .cta-row .btn,.hero .rel-cta{width:100%;max-width:400px}
+  }
+  /* кнопка «Астропсихология отношений» */
+  .hero-rel{margin-top:1rem}
+  a.rel-cta{display:grid!important;grid-template-columns:1fr auto;grid-template-areas:"kick arr" "title title";align-items:center;
+    column-gap:1rem;row-gap:.35rem;text-align:left;padding:1rem 1.25rem 1.1rem 1.4rem;border-radius:6px;min-width:min(100%,380px);
+    background:linear-gradient(135deg,#3A2427 0%,#5A3739 55%,#3E2629 100%)!important;border:1px solid rgba(214,160,146,.5)!important;
+    box-shadow:0 14px 36px -18px rgba(170,104,96,.75),inset 0 1px 0 rgba(255,222,210,.12)!important;animation:none!important;overflow:hidden}
+  a.rel-cta .rc-kick{grid-area:kick;font-family:var(--sans);font-size:.64rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;
+    color:#EBB8A8;display:flex;align-items:center;gap:.6rem;animation:rcKick 3.2s ease-in-out infinite}
+  a.rel-cta .rc-dot{width:6px;height:6px;border-radius:50%;background:#F4C0AE;animation:rcPulse 2.4s ease-out infinite}
+  a.rel-cta .rc-title{grid-area:title;font-family:var(--sans);font-weight:800;font-size:clamp(1rem,4.5vw,1.16rem);letter-spacing:-.005em;
+    color:#FCEDE6;line-height:1.2;white-space:nowrap}
+  a.rel-cta .rc-arr{grid-area:arr;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    border:1px solid rgba(240,190,176,.45);color:#F6D5CA;font-size:.9rem;transition:transform .25s,background .25s}
+  a.rel-cta:hover .rc-arr{transform:translateX(3px);background:rgba(240,190,176,.16)}
+  a.rel-cta::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;pointer-events:none;
+    background:linear-gradient(100deg,transparent,rgba(255,232,222,.16),transparent);animation:rcSheen 6s ease-in-out infinite}
+  @keyframes rcPulse{0%{box-shadow:0 0 0 0 rgba(244,192,174,.65)}70%{box-shadow:0 0 0 9px rgba(244,192,174,0)}100%{box-shadow:0 0 0 0 rgba(244,192,174,0)}}
+  @keyframes rcKick{0%,100%{text-shadow:0 0 0 rgba(244,180,160,0)}50%{text-shadow:0 0 10px rgba(244,180,160,.55)}}
+  @keyframes rcSheen{0%{left:-60%}35%,100%{left:130%}}
+  @media(max-width:340px){a.rel-cta .rc-title{white-space:normal}}
+  @media(prefers-reduced-motion:reduce){a.rel-cta::after,a.rel-cta .rc-dot,a.rel-cta .rc-kick{animation:none}}
+  /* шапка на телефоне: лого, имя, «Записаться», меню — всё помещается */
+  .nav-social{display:none}
+  @media(max-width:600px){
+    .nav-actions .nav-ico{display:none}
+    .nav-inner{gap:.5rem;padding:0 14px}
+    .nav-brand{gap:9px;min-width:0}
+    .nav-brand .wm{font-size:.95rem}
+    .nav-cta{padding:.48rem .8rem;font-size:.8rem}
+    .nav-toggle{flex:0 0 40px}
+    .nav-social{display:flex;gap:.6rem;width:100%;padding:.9rem 0 .2rem}
+    .nav-links .nav-social a{flex:1;justify-content:center;gap:.5rem;border:1px solid var(--hairline-2);border-radius:8px;
+      padding:.7rem .4rem;font-size:.9rem;color:var(--ink)}
+    .nav-links .nav-social a::after{content:none}
+    .nav-social svg{width:16px;height:16px;fill:currentColor}
+  }
+  @media(max-width:360px){.nav-brand .wm .np{display:none}.nav-logo{width:28px;height:28px}}
+  @media(max-width:780px){.nav-links a.nav-rel{justify-content:flex-start;gap:.65rem}.nav-links a.nav-rel::after{margin-left:auto}}
+  .vp-i{display:block;position:relative;padding-left:1rem;line-height:1.5;margin:.15rem 0}
+  .vp-i::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--tc,var(--accent))}
+  /* «Свернуть» внутри раскрытых блоков */
+  .fold-close{display:flex;align-items:center;gap:.5rem;margin:1.4rem auto .2rem;background:transparent;cursor:pointer;
+    border:1px solid var(--hairline-2);color:var(--muted);border-radius:999px;padding:.55rem 1.25rem;font:600 .86rem/1 var(--sans);
+    transition:color .2s,border-color .2s}
+  .fold-close:hover{color:var(--ink);border-color:var(--accent)}
+  .rcard .fold-close{border-color:rgba(var(--tcr),.5);color:var(--tci)}
+  /* «Читать дальше» */
+  details.more-d{border:0;padding:0;margin:.4rem 0 1rem}
+  details.more-d>summary{display:inline-flex;gap:.5rem;align-items:center;color:var(--accent);font-weight:600;font-size:.95rem;padding:.3rem 0}
+  details.more-d>summary::after{content:"↓";transition:transform .25s}
+  details.more-d[open]>summary::after{transform:rotate(180deg)}
+  details.more-d[open]>summary{margin-bottom:.6rem}
+  details.more-d .answer{padding:0}
+  /* список с точками */
+  .dots{list-style:none;margin:.5rem 0 1.2rem;padding:0}
+  .dots li{position:relative;padding:.6rem 0 .6rem 1.35rem;border-bottom:1px solid rgba(var(--tcr,217,160,102),.14);color:#CFC8C0;line-height:1.6}
+  .dots li:last-child{border-bottom:0}
+  .dots li::before{content:"";position:absolute;left:.1rem;top:1.18em;width:7px;height:7px;border-radius:50%;
+    background:var(--tc,var(--accent));box-shadow:0 0 10px rgba(var(--tcr,217,160,102),.6)}
+  .dots li>b{display:block;color:var(--ink);margin-bottom:.1rem}
+  .dots.flat li>b{display:inline}
+  .sub-h{font-family:var(--sans);font-weight:700;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--tci,var(--accent));margin:1.8rem 0 .5rem}
+  .answer>.sub-h:first-child{margin-top:.2rem}
+  .focus-note{margin:1.6rem 0 1rem;padding:1.1rem 1.2rem;border-radius:10px;border:1px solid rgba(var(--tcr,217,160,102),.35);
+    background:rgba(var(--tcr,217,160,102),.07)}
+  .focus-note .sub-h{margin-top:0}
+  .focus-note p:last-child{margin-bottom:0}
+  /* карточки разборов: подзаголовок с новой строки, больше воздуха */
+  .rcard h3 .qt{display:block;margin-top:.4rem;font-size:.74em;line-height:1.3}
+  .rcard .def{margin-bottom:.75rem}
+  .rcard .answer .term{position:relative;padding-left:1.35rem;margin-top:1.5rem}
+  .rcard .answer .term::before{content:"";position:absolute;left:.1rem;top:.5em;width:7px;height:7px;border-radius:50%;
+    background:var(--tc);box-shadow:0 0 10px rgba(var(--tcr),.7)}
+  .rcard .answer .term+.def{padding-left:1.35rem}
+  @media(max-width:560px){
+    .rcard{padding:1.4rem 1.15rem 1.3rem 1.25rem}
+    .rcard h3{font-size:1.42rem}
+    .rhook{font-size:1.14rem}
+    .rcard .def,.dots li{font-size:.97rem;line-height:1.66}
+    .rcard .answer .term{font-size:1.04rem}
+  }
+
+  /* «Обо мне» v4: фото на телефоне — живое, без тёмной плиты сверху */
+  @media (max-width:860px){
+    .me-hero{padding-top:0;padding-bottom:2.4rem;background:var(--bg)}
+    .me-grid{display:block;padding:0}
+    .me-photo{max-width:none;width:100%;margin:0;overflow:hidden}
+    .me-photo::before{display:none}
+    .me-photo img{width:100%;animation:mePhoto 22s ease-in-out infinite alternate;transform-origin:50% 30%;
+      -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 60%,rgba(0,0,0,.55) 80%,transparent 100%);-webkit-mask-composite:source-over;
+      mask-image:linear-gradient(to bottom,#000 0,#000 60%,rgba(0,0,0,.55) 80%,transparent 100%);mask-composite:add}
+    .me-text{position:relative;z-index:2;margin-top:-6.5rem;padding:0 24px}
+    .me-role{text-shadow:0 1px 12px rgba(0,0,0,.8)}
+    .me-text h1{text-shadow:0 2px 20px rgba(0,0,0,.7)}
+  }
+  @keyframes mePhoto{from{transform:scale(1)}to{transform:scale(1.05)}}
+  @media (prefers-reduced-motion:reduce){.me-photo img{animation:none}}
+  .chap-nav{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.4rem 0 .6rem}
+  .chap-nav a{font-size:.86rem;font-weight:600;color:var(--ink);text-decoration:none;padding:.48rem .95rem;border-radius:999px;
+    border:1px solid rgba(217,160,102,.38);background:rgba(217,160,102,.07);transition:background .2s,border-color .2s}
+  .chap-nav a:hover{background:rgba(217,160,102,.16);border-color:var(--accent)}
+  .me-story h3.chap,#kak-rabotayu,#pravila{scroll-margin-top:calc(var(--navh) + 18px)}
+  .me-story p{margin-bottom:1.15rem}
+  .ways{display:grid;gap:1rem;margin:1.8rem 0}
+  .way{position:relative;background:var(--surface);border:1px solid var(--hairline);border-radius:12px;padding:1.4rem 1.4rem 1.1rem}
+  .way .w-n{display:block;font-family:var(--serif);font-style:italic;font-weight:600;font-size:1.5rem;color:var(--accent);line-height:1;margin-bottom:.5rem}
+  .way h3{font-size:1.18rem;margin-bottom:.7rem}
+  .way p{margin-bottom:.8rem}
+  .rules{list-style:none;padding:0;margin:1.6rem 0;display:grid;gap:.8rem}
+  .rules li{display:flex;gap:1rem;align-items:flex-start;padding:1.1rem 1.2rem;border-radius:12px;
+    border:1px solid rgba(217,160,102,.3);background:linear-gradient(160deg,rgba(217,160,102,.09),rgba(217,160,102,0) 70%),var(--surface)}
+  .rules .r-x{flex:0 0 2rem;height:2rem;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    color:#241405;background:linear-gradient(180deg,#EEC27F,#C68E48);font-weight:800;font-size:.85rem}
+  .rules b{display:block;color:var(--ink);line-height:1.45}
+  .rules span:not(.r-x){display:block;color:var(--muted);margin-top:.25rem}
 </style>
 </head>
 <body>
@@ -429,6 +568,7 @@
       <a class="is-here" href="obo-mne.html">Обо мне</a>
       <a href="index.html#faq">Вопросы</a>
       <a class="nav-cta-mob" href="index.html#contact" style="display:none">Записаться</a>
+      <div class="nav-social"><a href="https://t.me/pathoftransformation"><svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>Telegram</a><a href="https://vk.ru/pathoftransformation"><svg viewBox="0 0 24 24"><path d="M13.16 18.94c-6.29 0-9.87-4.31-10.02-11.48h3.15c.1 5.26 2.42 7.49 4.25 7.95V7.46h2.97v4.54c1.81-.19 3.71-2.25 4.35-4.54h2.97c-.49 2.82-2.55 4.88-4.02 5.73 1.47.69 3.81 2.49 4.7 5.75h-3.27c-.69-2.16-2.43-3.83-4.73-4.05v4.05h-.35z"/></svg>ВКонтакте</a></div>
     </div>
     <div class="nav-actions">
       <a class="nav-ico" href="https://t.me/pathoftransformation" aria-label="Telegram-канал"><svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg></a>
@@ -446,7 +586,7 @@
     <div class="me-text">
       <p class="me-role">трансформационный астропсихолог</p>
       <h1>Екатерина Выменко</h1>
-      <p class="me-quote">Я долго умела чувствовать людей. И долго не умела это объяснить.</p>
+      <p class="me-quote">Я не читаю карту. Я её чувствую.<br><span style="font-size:.82em;opacity:.85">И это, пожалуй, главное, что стоит обо мне знать.</span></p>
       <div class="cta-row">
         <a class="btn btn-primary" href="index.html#diagnostika">Записаться на диагностику</a>
         <a class="btn btn-ghost" href="#chitat">Где меня почитать</a>
@@ -455,7 +595,7 @@
   </div>
 </header>
 
-<!-- ABOUT FULL · пост ВКонтакте -->
+<!-- ABOUT FULL · пост ВК + лендинг + закреп -->
 <section class="me-story">
   <div class="wrap reveal">
     <p class="eyebrow">обо мне</p>
@@ -464,8 +604,16 @@
     <p>Ко мне часто приходят после того, как уже были у астролога.</p>
     <p>И приносят одно и то же. Было интересно, местами очень точно — и совершенно непонятно, что с этим теперь делать. А иногда хуже: осталась тревога и тихое ощущение, что жизнь уже написана где-то без вашего участия.</p>
     <p>Я работаю иначе. И начну с того, что для меня главное.</p>
-    <p>Ваша карта — не сценарий вашей судьбы. Это устройство вашей психики: чертёж, по которому вы собраны. Что в вас настоящая сила, где вы годами тратите себя впустую, откуда берётся то, что вы считали своим характером или своей виной.</p>
-    <p class="lead">Меня зовут Екатерина, я трансформационный астропсихолог. Слово «астролог» я не использую — оно обещает не то, что я делаю.</p>
+    <p><b>Ваша карта — не сценарий вашей судьбы.</b> Это устройство вашей психики: то, как вы собраны. Что в вас настоящая сила, где вы годами тратите себя впустую, откуда берётся то, что вы считали своим характером или своей виной.</p>
+    <p class="lead">Меня зовут Екатерина, я трансформационный астропсихолог и энергопрактик. Слово «астролог» я не использую — оно обещает не то, что я делаю.</p>
+    <nav class="chap-nav" aria-label="Разделы">
+      <a href="#put">Мой путь</a><a href="#instrument">Инструмент</a><a href="#kak-rabotayu">Как я работаю</a><a href="#pravila">Мои правила</a>
+    </nav>
+    <h3 class="chap" id="put">Я долго умела чувствовать людей. И долго не умела это объяснить.</h3>
+    <p>Сколько себя помню, я чувствовала людей насквозь. Считывала состояние по одному взгляду, понимала чужую боль раньше, чем о ней успевали сказать вслух. Долго это было даром и тяжестью одновременно: <b>я растворялась в других — и слишком часто теряла в этом себя</b>.</p>
+    <p>Несколько лет я изучала метафизику и психологию. Через энергопрактики училась работать с энергией осознанно — чувствовать потоки, различать состояния, отслеживать на себе, что запускается в теле и в психике, когда человека накрывает.</p>
+    <p>Структуру я искала годами. Психология, метафизика, глубинные практики — я умела чувствовать, но не умела это объяснить. В руках была глубина, но не было каркаса. А чувство без структуры — это сострадание, которое не знает, что делать дальше.</p>
+    <h3 class="chap">Это я точно знаю не по книгам</h3>
     <p>Мой путь был не один жизненный перелом, а несколько, растянутых на годы. Финансовое обнуление. Полная смерть прежней идентичности — профессиональной, личностной, физической, энергетической. Перерождение по всем сферам сразу.</p>
     <p>Я знаю, что такое:</p>
     <ul class="stars">
@@ -478,37 +626,85 @@
     <p>И без слов пойму состояние, когда как раньше — уже не можешь и не хочешь, а по-новому — не знаешь и не понимаешь как.</p>
     <p class="apex">Это вакуум.</p>
     <p>Когда идёшь шаг за шагом в полную неизвестность, без единой гарантии, что там вообще что-то есть.</p>
-    <p class="miniq">И это я точно знаю не по книгам.</p>
+    <h3 class="chap">Где всё сошлось</h3>
     <p>А настоящий сдвиг случился там, где я не ожидала, — из глубокого исследования собственной натальной карты.</p>
-    <p>Я разбиралась в ней по-настоящему, по крупицам, слой за слоем. И постепенно дошло: то, что я годами считала своей поломкой — сверхчувствительность, невозможность работать монотонно, то, как я загораюсь и как тяжело несу в себе чужое, — это не брак. Это конструкция.</p>
+    <p>Я разбиралась в ней по-настоящему, по крупицам, слой за слоем. И постепенно дошло: то, что я годами считала своей поломкой — сверхчувствительность, невозможность работать монотонно, то, как я загораюсь и как тяжело несу в себе чужое, — <b>это не брак. Это конструкция.</b></p>
     <p>Там же открылось и то, чего я о себе не знала. Какие потребности мои настоящие, а какие мне когда-то навязали — и я, не понимая, приняла их за свои. И даже то, как устроена моя нервная система и что ей нужно, чтобы я просто чувствовала себя хорошо.</p>
-    <p>И главное открытие было в этом: с собственной природой не надо воевать. Её нужно знать. Принимать. Любить — и жить согласно тому, как ты и была задумана.</p>
+    <p>И главное открытие было в этом: <b>с собственной природой не надо воевать.</b> Её нужно знать. Принимать. Любить — и жить согласно тому, как ты и была задумана.</p>
     <p class="apex">Вот здесь и началось возвращение к себе настоящей.</p>
+    <p class="miniq">Моя чувствительность — то, что годами было моей уязвимостью, — стала моей самой сильной способностью.</p>
     <p>Поэтому меня не пугает ни одно состояние, с которым вы придёте. Я его узнаю — и знаю, что из него есть выход, потому что выходила сама.</p>
-    <p>Школу я узнала сразу.</p>
-    <p>Когда я на неё вышла, сомнений не было ни секунды — я просто знала, что мне туда. Авторская методика, отработанная годами на живой практике, где не блуждают вокруг фиктивных точек и не нагнетают ужаса, а исследуют механику карты по реальным механизмам.</p>
+    <h3 class="chap" id="instrument">Инструмент</h3>
+    <p><b>Я работаю по очень мощной авторской методике.</b> Она отработана годами на живой практике: здесь не блуждают вокруг фиктивных точек и не нагнетают ужаса — карту исследуют по реальным механизмам.</p>
     <p class="apex">Это не мистика. Это физика процессов.</p>
     <p class="miniq">Здравомыслие для меня — не противоположность глубине. Это её условие.</p>
-    <p>Обучение было интенсивным и охватило полный спектр: натальная карта, прогностика, синастрия, астропсихология отношений. Каждый этап — с постоянной отработкой на реальных картах.</p>
-    <p>Параллельно шло другое. Годы изучения метафизического устройства мира и моя собственная практика работы с энергосистемой. Через себя. Всё, что я проходила в те годы, я не пережидала — я разбирала это изнутри, осознанно.</p>
+    <p>В моих руках — полный спектр: <b>натальная карта, прогностика, синастрия, астропсихология отношений</b>. И каждый из этих инструментов отточен на реальных картах и живых судьбах, а не на учебных примерах.</p>
+    <p>А под этим — годы изучения метафизического устройства мира и <b>много лет собственной энергопрактики</b>. Через себя. Всё, что я проходила, я не пережидала — я разбирала это изнутри, осознанно.</p>
     <p>Поэтому механизмы я знаю не в теории. Я знаю, что запускается на физике и на психике, когда человека накрывает, — потому что отслеживала это на себе.</p>
-    <p>Отсюда объём. Тело, психика, сознание, подсознание — и то, как всё это связано между собой и с вашей совершенно физической реальностью.</p>
+    <p><b>Я вижу мир многомерно.</b> Тело, психика, сознание, подсознание — и то, как всё это связано между собой и с вашей совершенно физической реальностью.</p>
     <p class="apex">Я не читаю значения. Я вижу механизм.</p>
-    <p>И отдельно — то, что дала другая жизнь. Я работала не просто в продажах. Я работала в системе: структура, регламенты, отделы, план, гонка за цифрами, которая держит за глотку. Поэтому когда мы говорим о вашей работе, деньгах или выгорании, я понимаю не только вашу усталость, но и систему, которая её производит.</p>
-    <p class="miniq">Вашу карту я считываю с листа.</p>
-    <p>Мне достаточно посмотреть. Я вижу суть — акценты, узлы, то, что кричит в первую очередь. Эти энергии я знаю не по учебнику, а изнутри, и потому узнаю их в вас. Уже на диагностике вы услышите, откуда растёт то, с чем вы пришли.</p>
-    <p>Но считывание с листа и глубокая работа — разные вещи, и я говорю об этом честно.</p>
-    <p>Человек приходит с одним вопросом, а причина оказывается совсем не там, где он искал. Достаточно раздуть один яркий аспект — и целый слой, в котором лежал настоящий ответ, останется нераскрытым. Увидеть это можно только послойно, сопоставляя уровни между собой. За один взгляд такое не разбирается.</p>
-    <p>Поэтому в полном разборе я иду по слоям. Геометрия карты и ядро личности. Денежный канал. Отношения. И дальше — выход на эволюционный вектор: куда всё это в вас растёт и что вам дано развернуть.</p>
-    <p>Каждый слой я беру как гипотезу и прогоняю через расчёт. Не подгоняю карту под красивую версию.</p>
-    <p>Второе, что встроено в метод, — язык.</p>
-    <p>Одну и ту же правду можно сказать так, что человек закроется, — и так, что он наконец её услышит. Поэтому разбор настраивается под ваш склад восприятия. И глубина даётся дозами, которые можно прожить: вас не оглушат правдой, вас в неё введут.</p>
-    <p>И есть то, чего я не делаю никогда.</p>
-    <p>Не даю медицинских рекомендаций. Не разбираю, как увести человека из семьи. И не говорю «иди и делай» там, где решение против закона или сознательно кому-то в ущерб — даже если вижу, что сложится удачно. Я показываю погоду. Решаете вы.</p>
-    <p>Здесь и проходит вся разница. Гадалка говорит, что будет. Я показываю, как устроено, — а решение всегда остаётся за вами.</p>
+    <p>Так к чувствованию добавилась точность. Такая, при которой можно <b>увидеть человека целиком, назвать ровно то, что есть, — и не поранить</b>. Я перестала «просто чувствовать». Я начала видеть — и возвращать человеку его самого так, чтобы он наконец себя узнал.</p>
+    <h3 class="chap">И ещё одна школа — жизнь в системе</h3>
+    <p>Я работала не просто в продажах. Я работала в системе: структура, регламенты, отделы, план, гонка за цифрами, которая держит за глотку.</p>
+    <p>Поэтому когда мы говорим о вашей работе, деньгах или выгорании, <b>я понимаю не только вашу усталость, но и систему, которая её производит</b>.</p>
+  </div>
+</section>
+
+<!-- КАК Я РАБОТАЮ -->
+<section id="kak-rabotayu">
+  <div class="wrap reveal">
+    <p class="eyebrow">как я работаю</p>
+    <h2>Что происходит, когда вы приходите ко мне</h2>
+    <div class="ways">
+      <div class="way"><span class="w-n">01</span><h3>Считываю карту с листа</h3>
+        <p>Мне достаточно посмотреть. Я вижу суть — акценты, узлы, то, что кричит в первую очередь. Эти энергии я знаю не по учебнику, а изнутри, и потому узнаю их в вас.</p>
+        <p><b>Уже на диагностике вы услышите, откуда растёт то, с чем вы пришли.</b></p></div>
+      <div class="way"><span class="w-n">02</span><h3>Иду по слоям</h3>
+        <p>Но считывание с листа и глубокая работа — разные вещи, и я говорю об этом честно.</p>
+        <p><b>Зачастую человек приходит с одним вопросом, а причина оказывается совсем не там, где он искал.</b> Достаточно раздуть один яркий аспект — и целый слой, в котором лежал настоящий ответ, останется нераскрытым.</p>
+        <p>Поэтому в полном разборе я иду послойно:</p>
+        <ul class="dots flat"><li>ядро личности;</li><li>денежный канал;</li><li>отношения;</li><li>эволюционный вектор — куда всё это в вас растёт и что вам дано развернуть.</li></ul>
+        <p>Каждый слой беру как гипотезу и проверяю расчётом. <b>Не подгоняю карту под красивую версию.</b></p></div>
+      <div class="way"><span class="w-n">03</span><h3>Работаю на многих уровнях сразу</h3>
+        <p>Я много лет работаю как энергопрактик. Поэтому, когда я записываю ваш подкаст, <b>кроме работы с сознанием идёт и энерготерапевтическая работа</b>.</p>
+        <p>Я очень глубоко погружаюсь в вашу карту — это целое исследование, а не беглый взгляд. И через свою энергию, намерение и голос запускаю процессы, которые идут глубже слов.</p></div>
+      <div class="way"><span class="w-n">04</span><h3>Говорю на вашем языке</h3>
+        <p>Одну и ту же правду можно сказать так, что человек закроется, — и так, что он наконец её услышит. <b>Поэтому разбор настраивается под ваш склад восприятия.</b></p></div>
+      <div class="way"><span class="w-n">05</span><h3>Веду вас сама</h3>
+        <p>Работа со мной — это не «прислать данные и получить файл». <b>От первого слова до закрытия я веду вас сама</b> — и держу это пространство так, чтобы внутри него было безопасно снять броню.</p></div>
+    </div>
+    <div class="here">
+      <p><b>Здесь не страшно смотреть на себя.</b> Я не пойду в вашу боль без спроса и не вскрою то, к чему вы не готовы. Глубина даётся дозами, которые можно прожить, — бережно, в вашем темпе. Вас не оглушат правдой. Вас в неё <b>введут</b>.</p>
+      <p><b>Здесь вас принимают целиком.</b> Не ту версию, которую удобно показывать. Всю — со светом и с тенью, с тем, что вы в себе годами прятали и за что себя тихо не любили. В вас нет брака. Есть то, что в вас так и не услышали — и мы наконец это услышим.</p>
+      <p><b>Здесь точность служит теплу, а не наоборот.</b> Расчёт, выверенный до градуса, держит каркас. А живое чувствование оживляет его в слова, которые попадают не в голову, а в самую суть: <b>вижу глубоко, говорю бережно, не промахиваюсь</b>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ПРАВИЛА -->
+<section id="pravila">
+  <div class="wrap reveal">
+    <p class="eyebrow">мои правила</p>
+    <h2>То, чего я не делаю никогда</h2>
+    <ul class="rules">
+      <li><span class="r-x" aria-hidden="true">✕</span><div><b>Не даю медицинских рекомендаций.</b></div></li>
+      <li><span class="r-x" aria-hidden="true">✕</span><div><b>Не разбираю, как увести человека из семьи.</b></div></li>
+      <li><span class="r-x" aria-hidden="true">✕</span><div><b>Не говорю «иди и делай» там, где решение против закона или сознательно кому-то в ущерб.</b><span>Даже если вижу, что сложится удачно.</span></div></li>
+    </ul>
+    <p class="apex">Я показываю погоду. Решаете вы.</p>
+    <p>Здесь и проходит вся разница. Гадалка говорит, что будет. <b>Я показываю, как устроено</b>, — а решение всегда остаётся за вами.</p>
+  </div>
+</section>
+
+<!-- ФИНАЛ -->
+<section class="me-final">
+  <div class="wrap reveal">
     <p class="apex">В человеке нет брака.</p>
     <p>Есть чужие инструкции, по которым он живёт так долго, что принял их за свою природу. И есть сила, которая всё это время лежала под ними нетронутой.</p>
     <p class="lead"><b>Моя работа — показать вам, как вы устроены на самом деле, и вернуть вам руль управления собственной жизнью.</b></p>
+    <p>Больше всего на свете я хочу, чтобы вы хотя бы на миг увидели себя моими глазами.</p>
+    <p>Насколько сложно и красиво вы устроены. Как много в вас того, чем я восхищаюсь — и чего вы сами в себе давно не замечаете.</p>
+    <p class="apex">Ко мне приходят не за прогнозом. Ко мне приходят, чтобы наконец-то выдохнуть — и впервые за долгое время оказаться в месте, где можно перестать держать лицо и быть собой.</p>
     <p>Работаю голосом, без созвонов — за этим стоит осознанное решение, о нём расскажу отдельно.</p>
     <p>Если откликается — напишите мне. Здесь никого не уговаривают и не догоняют: право сказать «нет» — это то, что делает ваше «да» по-настоящему вашим.</p>
   </div>
@@ -622,6 +818,26 @@
   if(!("IntersectionObserver" in window)){return;}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("lit");io.unobserve(e.target);}});},{threshold:.35});
   cards.forEach(function(c){io.observe(c);});
+})();
+</script>
+
+<script>
+(function(){
+  var navh=function(){var n=document.querySelector('.nav');return n?n.offsetHeight:64};
+  document.querySelectorAll('details').forEach(function(d){
+    if(d.classList.contains('pick-d'))return;
+    var box=d.querySelector(':scope > .answer');
+    if(!box||box.textContent.length<420)return;
+    var b=document.createElement('button');b.type='button';b.className='fold-close';
+    b.innerHTML='Свернуть <span aria-hidden="true">↑</span>';
+    b.addEventListener('click',function(){
+      var s=d.querySelector('summary');d.open=false;
+      var top=s.getBoundingClientRect().top;
+      if(top<navh()||top>window.innerHeight*.7){window.scrollTo({top:window.scrollY+top-navh()-18,behavior:'smooth'});}
+      s.focus({preventScroll:true});
+    });
+    box.appendChild(b);
+  });
 })();
 </script>
 </body>

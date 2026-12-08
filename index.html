@@ -501,6 +501,122 @@
   .nav-links a.nav-rel:hover{color:#FFEBE2!important;text-shadow:0 0 12px rgba(244,176,156,.85);animation:none}
   @keyframes relTwinkle{0%,100%{color:#D2A194;text-shadow:0 0 0 rgba(240,170,150,0)}50%{color:#FFE6DB;text-shadow:0 0 12px rgba(244,176,156,.7)}}
   @media (prefers-reduced-motion:reduce){.nav-links a.nav-rel{animation:none}}
+
+  /* ══════ v4 · 08.12 · доводка ══════ */
+  /* кнопки: ровные, по центру, сатиновые */
+  .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:.5rem;line-height:1.25;
+    min-height:54px;padding:.9rem 1.9rem;border-radius:6px;letter-spacing:.01em;white-space:normal}
+  .btn-primary{background:linear-gradient(180deg,#EEC27F 0%,#D6A05A 52%,#BC8644 100%);color:#2A1706;font-weight:700;
+    border:1px solid rgba(250,214,160,.6);box-shadow:0 12px 30px -16px rgba(217,160,102,.75),inset 0 1px 0 rgba(255,240,214,.6)}
+  .btn-primary:hover{filter:brightness(1.06);transform:translateY(-2px)}
+  .btn-ghost{border:1px solid rgba(237,230,221,.28);background:rgba(237,230,221,.03)}
+  .nav-cta{min-height:0;padding:.5rem 1rem;border-radius:5px}
+  @media(max-width:560px){
+    .cta-row{flex-direction:column;align-items:stretch}
+    .cta-row .btn{width:100%}
+    .center .cta-row,.hero .cta-row{align-items:center}
+    .center .cta-row .btn,.hero .cta-row .btn,.hero .rel-cta{width:100%;max-width:400px}
+  }
+  /* кнопка «Астропсихология отношений» */
+  .hero-rel{margin-top:1rem}
+  a.rel-cta{display:grid!important;grid-template-columns:1fr auto;grid-template-areas:"kick arr" "title title";align-items:center;
+    column-gap:1rem;row-gap:.35rem;text-align:left;padding:1rem 1.25rem 1.1rem 1.4rem;border-radius:6px;min-width:min(100%,380px);
+    background:linear-gradient(135deg,#3A2427 0%,#5A3739 55%,#3E2629 100%)!important;border:1px solid rgba(214,160,146,.5)!important;
+    box-shadow:0 14px 36px -18px rgba(170,104,96,.75),inset 0 1px 0 rgba(255,222,210,.12)!important;animation:none!important;overflow:hidden}
+  a.rel-cta .rc-kick{grid-area:kick;font-family:var(--sans);font-size:.64rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;
+    color:#EBB8A8;display:flex;align-items:center;gap:.6rem;animation:rcKick 3.2s ease-in-out infinite}
+  a.rel-cta .rc-dot{width:6px;height:6px;border-radius:50%;background:#F4C0AE;animation:rcPulse 2.4s ease-out infinite}
+  a.rel-cta .rc-title{grid-area:title;font-family:var(--sans);font-weight:800;font-size:clamp(1rem,4.5vw,1.16rem);letter-spacing:-.005em;
+    color:#FCEDE6;line-height:1.2;white-space:nowrap}
+  a.rel-cta .rc-arr{grid-area:arr;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    border:1px solid rgba(240,190,176,.45);color:#F6D5CA;font-size:.9rem;transition:transform .25s,background .25s}
+  a.rel-cta:hover .rc-arr{transform:translateX(3px);background:rgba(240,190,176,.16)}
+  a.rel-cta::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;pointer-events:none;
+    background:linear-gradient(100deg,transparent,rgba(255,232,222,.16),transparent);animation:rcSheen 6s ease-in-out infinite}
+  @keyframes rcPulse{0%{box-shadow:0 0 0 0 rgba(244,192,174,.65)}70%{box-shadow:0 0 0 9px rgba(244,192,174,0)}100%{box-shadow:0 0 0 0 rgba(244,192,174,0)}}
+  @keyframes rcKick{0%,100%{text-shadow:0 0 0 rgba(244,180,160,0)}50%{text-shadow:0 0 10px rgba(244,180,160,.55)}}
+  @keyframes rcSheen{0%{left:-60%}35%,100%{left:130%}}
+  @media(max-width:340px){a.rel-cta .rc-title{white-space:normal}}
+  @media(prefers-reduced-motion:reduce){a.rel-cta::after,a.rel-cta .rc-dot,a.rel-cta .rc-kick{animation:none}}
+  /* шапка на телефоне: лого, имя, «Записаться», меню — всё помещается */
+  .nav-social{display:none}
+  @media(max-width:600px){
+    .nav-actions .nav-ico{display:none}
+    .nav-inner{gap:.5rem;padding:0 14px}
+    .nav-brand{gap:9px;min-width:0}
+    .nav-brand .wm{font-size:.95rem}
+    .nav-cta{padding:.48rem .8rem;font-size:.8rem}
+    .nav-toggle{flex:0 0 40px}
+    .nav-social{display:flex;gap:.6rem;width:100%;padding:.9rem 0 .2rem}
+    .nav-links .nav-social a{flex:1;justify-content:center;gap:.5rem;border:1px solid var(--hairline-2);border-radius:8px;
+      padding:.7rem .4rem;font-size:.9rem;color:var(--ink)}
+    .nav-links .nav-social a::after{content:none}
+    .nav-social svg{width:16px;height:16px;fill:currentColor}
+  }
+  @media(max-width:360px){.nav-brand .wm .np{display:none}.nav-logo{width:28px;height:28px}}
+  @media(max-width:780px){.nav-links a.nav-rel{justify-content:flex-start;gap:.65rem}.nav-links a.nav-rel::after{margin-left:auto}}
+  .vp-i{display:block;position:relative;padding-left:1rem;line-height:1.5;margin:.15rem 0}
+  .vp-i::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--tc,var(--accent))}
+  /* «Свернуть» внутри раскрытых блоков */
+  .fold-close{display:flex;align-items:center;gap:.5rem;margin:1.4rem auto .2rem;background:transparent;cursor:pointer;
+    border:1px solid var(--hairline-2);color:var(--muted);border-radius:999px;padding:.55rem 1.25rem;font:600 .86rem/1 var(--sans);
+    transition:color .2s,border-color .2s}
+  .fold-close:hover{color:var(--ink);border-color:var(--accent)}
+  .rcard .fold-close{border-color:rgba(var(--tcr),.5);color:var(--tci)}
+  /* «Читать дальше» */
+  details.more-d{border:0;padding:0;margin:.4rem 0 1rem}
+  details.more-d>summary{display:inline-flex;gap:.5rem;align-items:center;color:var(--accent);font-weight:600;font-size:.95rem;padding:.3rem 0}
+  details.more-d>summary::after{content:"↓";transition:transform .25s}
+  details.more-d[open]>summary::after{transform:rotate(180deg)}
+  details.more-d[open]>summary{margin-bottom:.6rem}
+  details.more-d .answer{padding:0}
+  /* список с точками */
+  .dots{list-style:none;margin:.5rem 0 1.2rem;padding:0}
+  .dots li{position:relative;padding:.6rem 0 .6rem 1.35rem;border-bottom:1px solid rgba(var(--tcr,217,160,102),.14);color:#CFC8C0;line-height:1.6}
+  .dots li:last-child{border-bottom:0}
+  .dots li::before{content:"";position:absolute;left:.1rem;top:1.18em;width:7px;height:7px;border-radius:50%;
+    background:var(--tc,var(--accent));box-shadow:0 0 10px rgba(var(--tcr,217,160,102),.6)}
+  .dots li>b{display:block;color:var(--ink);margin-bottom:.1rem}
+  .dots.flat li>b{display:inline}
+  .sub-h{font-family:var(--sans);font-weight:700;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--tci,var(--accent));margin:1.8rem 0 .5rem}
+  .answer>.sub-h:first-child{margin-top:.2rem}
+  .focus-note{margin:1.6rem 0 1rem;padding:1.1rem 1.2rem;border-radius:10px;border:1px solid rgba(var(--tcr,217,160,102),.35);
+    background:rgba(var(--tcr,217,160,102),.07)}
+  .focus-note .sub-h{margin-top:0}
+  .focus-note p:last-child{margin-bottom:0}
+  /* карточки разборов: подзаголовок с новой строки, больше воздуха */
+  .rcard h3 .qt{display:block;margin-top:.4rem;font-size:.74em;line-height:1.3}
+  .rcard .def{margin-bottom:.75rem}
+  .rcard .answer .term{position:relative;padding-left:1.35rem;margin-top:1.5rem}
+  .rcard .answer .term::before{content:"";position:absolute;left:.1rem;top:.5em;width:7px;height:7px;border-radius:50%;
+    background:var(--tc);box-shadow:0 0 10px rgba(var(--tcr),.7)}
+  .rcard .answer .term+.def{padding-left:1.35rem}
+  @media(max-width:560px){
+    .rcard{padding:1.4rem 1.15rem 1.3rem 1.25rem}
+    .rcard h3{font-size:1.42rem}
+    .rhook{font-size:1.14rem}
+    .rcard .def,.dots li{font-size:.97rem;line-height:1.66}
+    .rcard .answer .term{font-size:1.04rem}
+  }
+
+  .path{list-style:none;counter-reset:st;margin:1.8rem 0 1rem;padding:0}
+  .path>li{counter-increment:st;position:relative;padding:0 0 1.4rem 3.3rem}
+  .path>li::before{content:counter(st);position:absolute;left:0;top:-.1rem;width:2.2rem;height:2.2rem;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.95rem;color:#241405;
+    background:linear-gradient(180deg,#EEC27F,#C68E48);box-shadow:0 0 18px -4px rgba(217,160,102,.6)}
+  .path>li::after{content:"";position:absolute;left:1.08rem;top:2.3rem;bottom:.2rem;width:1px;background:linear-gradient(var(--accent),transparent);opacity:.45}
+  .path>li:last-child::after{display:none}
+  .path .term{margin:0 0 .3rem}
+  .path .def{margin-bottom:.2rem}
+  .fmt{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:1.4rem 0 .4rem}
+  .fmt-l{font-size:.68rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-right:.3rem}
+  .fmt .chip{font-size:.86rem;padding:.42rem .8rem;border-radius:999px;border:1px solid rgba(217,160,102,.35);color:var(--ink);background:rgba(217,160,102,.07)}
+  #berezhno .soft-details{margin-top:.2rem}
+  .to-list{position:fixed;right:16px;bottom:18px;z-index:60;display:flex;align-items:center;gap:.45rem;padding:.7rem 1.05rem;border-radius:999px;
+    font:600 .86rem/1 var(--sans);color:#241405;text-decoration:none;background:linear-gradient(180deg,#EEC27F,#C68E48);
+    box-shadow:0 10px 30px -8px rgba(0,0,0,.6);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .3s,transform .3s}
+  .to-list.on{opacity:1;transform:none;pointer-events:auto}
 </style>
 </head>
 <body>
@@ -519,6 +635,7 @@
       <a href="obo-mne.html">Обо мне</a>
       <a href="#faq">Вопросы</a>
       <a class="nav-cta-mob" href="#contact" style="display:none">Записаться</a>
+      <div class="nav-social"><a href="https://t.me/pathoftransformation"><svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>Telegram</a><a href="https://vk.ru/pathoftransformation"><svg viewBox="0 0 24 24"><path d="M13.16 18.94c-6.29 0-9.87-4.31-10.02-11.48h3.15c.1 5.26 2.42 7.49 4.25 7.95V7.46h2.97v4.54c1.81-.19 3.71-2.25 4.35-4.54h2.97c-.49 2.82-2.55 4.88-4.02 5.73 1.47.69 3.81 2.49 4.7 5.75h-3.27c-.69-2.16-2.43-3.83-4.73-4.05v4.05h-.35z"/></svg>ВКонтакте</a></div>
     </div>
     <div class="nav-actions">
       <a class="nav-ico" href="https://t.me/pathoftransformation" aria-label="Telegram-канал"><svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg></a>
@@ -542,7 +659,7 @@
       <a class="btn btn-primary" href="#diagnostika">Записаться на диагностику</a>
       <a class="btn btn-ghost" href="#how">Как проходит разбор</a>
     </div>
-    <div class="cta-row hero-rel"><a class="rel-cta" href="otnosheniya.html"><span class="rc-shine" aria-hidden="true"></span>✦ Астропсихология отношений <span class="new-tag">New</span> <span class="arr">→</span></a></div>
+    <div class="cta-row hero-rel"><a class="rel-cta" href="otnosheniya.html"><span class="rc-kick"><span class="rc-dot"></span>новое направление</span><span class="rc-title">Астропсихология отношений</span><span class="rc-arr" aria-hidden="true">→</span></a></div>
     <p class="contact">Разбор — голосом, без созвонов. Пока присматриваетесь — <a href="https://t.me/pathoftransformation">Telegram-канал →</a> или <a href="https://vk.ru/pathoftransformation">сообщество ВКонтакте →</a></p>
   </div>
 </header>
@@ -560,31 +677,20 @@
   </div>
 </section>
 
-<!-- S3 METHOD INTRO -->
-<section>
-  <div class="wrap reveal">
-    <h2>«Соберись», «полюби себя», «просто отпусти».<br>Вы это слышали.<br>И&nbsp;кажется, не помогло.</h2>
-    <p>Когда внутри пусто, мир предлагает две дороги. Первая — мотивация: «мысли позитивно, ты справишься». Красиво на открытке, а к утру понедельника снова не работает. Вторая — гадание: «вас ждёт непростой период, будьте осторожны». Пугает знатно, но не объясняет <b>ровным счётом ничего</b>.</p>
-    <p>Я не делаю ни того, ни другого. Не клею пластырь на перелом и не пророчу беду. <b class="g">Мы идём туда, откуда всё растёт, — к причине.</b></p>
-    <p>Потому что когда из раза в раз повторяется одно и то же — те же отношения, те же тупики, то же тихое «опять не моё», — это не невезение и не слабый характер. У этого есть <b>точная, понятная механика</b>. И как только вы видите её целиком, она перестаёт управлять вами втайне от вас.</p>
-    <p>И я никогда не оставляю вас наедине с диагнозом. Назвать боль и уйти — это к гадалке. Я называю причину <b>и тут же показываю дверь</b>: что с этим делать, с чего начать.</p>
-    <p class="apex">Совет меняет один день. Понимание причины меняет все следующие.</p>
-  </div>
-</section>
-
-<!-- METHOD · SHORT -->
-<div class="sep">✦</div>
+<!-- METHOD -->
 <section id="method">
   <div class="wrap reveal">
-    <p class="eyebrow">авторский метод</p>
-    <h2>Трансформационная астропсихология: почему это работает иначе</h2>
-    <p>Астрология показывает структуру. Психология объясняет переживание. <b>Трансформационная астропсихология</b> соединяет одно с другим и отвечает на главный вопрос: <b class="g">как это переустроить.</b></p>
+    <h2>«Соберись», «полюби себя», «просто отпусти».<br>Вы это слышали.<br>И&nbsp;кажется, не помогло.</h2>
+    <p>Когда внутри пусто, мир предлагает 2 дороги. Первая — мотивация: «мысли позитивно, ты справишься». Красиво на открытке, а к утру понедельника снова не работает. Вторая — гадание: «вас ждёт непростой период, будьте осторожны». Пугает знатно, но не объясняет <b>ровным счётом ничего</b>.</p>
+    <p>Я не делаю ни того, ни другого. Не клею пластырь на перелом и не пророчу беду. <b class="g">Мы идём туда, откуда всё растёт, — к причине.</b></p>
+    <p class="eyebrow" style="margin-top:2.6rem">авторский метод · трансформационная астропсихология</p>
+    <p class="lead">Астрология показывает структуру. Психология объясняет переживание. <b>Трансформационная астропсихология</b> соединяет одно с другим и отвечает на главный вопрос: <b class="g">как это переустроить.</b></p>
     <div class="trio">
       <div class="tri"><p class="term">Послойность вместо вываливания.</p><p class="def">Вывалить всю карту разом — не помочь, а оглушить. Поэтому разбор идёт <b>слоями</b>, выверенными дозами — в вашем темпе.</p></div>
       <div class="tri"><p class="term">Причина, а не приговор.</p><p class="def">В человеке нет брака. Здесь называют <b>механизм</b>, а не вешают <b>ярлык</b> — и каждый вывод заканчивается дверью, а не точкой.</p></div>
-      <div class="tri"><p class="term">Точность и чувствование — в одном.</p><p class="def">Расчёт, <b>выверенный до градуса</b>, и глубокое чувствование человека. Справочник без чувства — мёртв. Чувство без точности — вода.</p></div>
+      <div class="tri"><p class="term">Точность, чувствование и энергия — в одном.</p><p class="def">Расчёт, <b>выверенный до градуса</b>, глубокое чувствование человека и энерготерапевтическая работа голосом. Справочник без чувства — мёртв. Чувство без точности — вода.</p></div>
     </div>
-    <p class="apex">Меняется не судьба. Меняется фокус: вы начинаете видеть, как устроены на самом деле, — и жить согласно этому.</p>
+    <p class="apex">Совет меняет один день. Понимание причины меняет все следующие.</p>
     <div class="cta-row"><a class="btn btn-ghost" href="metod.html">Подробнее о методе →</a></div>
   </div>
 </section>
@@ -633,7 +739,9 @@
       <span class="rtag">фундамент</span>
       <h3>Натал <span class="qt">«Возвращение к себе»</span></h3>
       <p class="rhook">Не «что со мной не так», а «как во мне всё устроено на самом деле».</p>
-      <p class="def">Самый глубокий разбор — фундамент, на котором стоит всё остальное. Здесь вы впервые видите себя целиком: кто вы под всеми ролями, в чём ваша настоящая сила, почему одни сценарии повторяются годами, а другие никак не складываются. Это не «характеристика по знаку» — это точная карта вашей внутренней природы и вашей событийности.</p>
+      <p class="def"><b>Самый глубокий разбор</b> — фундамент, на котором стоит всё остальное.</p>
+      <p class="def">Здесь вы впервые видите себя целиком: кто вы под всеми ролями, в чём ваша настоящая сила, почему одни сценарии повторяются годами, а другие никак не складываются.</p>
+      <p class="def">Не «характеристика по знаку», а <b>точная карта вашей внутренней природы и вашей событийности</b>.</p>
       <details>
         <summary>Что внутри разбора <span class="plus">+</span></summary>
         <div class="answer">
@@ -655,14 +763,20 @@
           <p class="def">Самые болезненные конфигурации — не проклятие, а нераспакованная сила, включённая не в том режиме. Не поломка, а механизм с чужими настройками. Разворачиваем то, что годами ломало, в опору.</p>
         </div>
       </details>
-      <div class="vprice"><div class="vp-what"><span class="vp-label">из чего складывается</span>вся натальная карта целиком · подкаст-разбор по модулям, около 1,5–2 часов · Книга о вас</div><div class="vp-num">15&nbsp;000&nbsp;₽</div></div>
+      <div class="vprice"><div class="vp-what"><span class="vp-label">из чего складывается</span><span class="vp-i">вся натальная карта целиком</span><span class="vp-i">подкаст-разбор по модулям, ≈1,5–2 часа</span><span class="vp-i">Книга о вас</span></div><div class="vp-num">15&nbsp;000&nbsp;₽</div></div>
     </article>
 
     <article class="rcard t-syn" id="sinastriya">
       <span class="rtag">союз</span>
       <h3>Синастрия <span class="qt">«Двое: как мы устроены вместе»</span></h3>
       <p class="rhook">В паре нет агрессора и жертвы — есть два провода и предохранитель.</p>
-      <p class="def">Не про то, «подходите ли вы по знакам». Это о том, что происходит на самом деле и где ключ: почему вас тянет именно к нему, откуда берутся ссоры по кругу, и зачем этот человек вообще дан вам в этой жизни. Здесь видно не только как вы резонируете — но и как ваши жизни реально пересекаются по событиям.</p>
+      <p class="def">Не про то, «подходите ли вы по знакам». А про то, что происходит на самом деле и где ключ:</p>
+      <ul class="dots flat">
+        <li>почему вас тянет именно к этому человеку;</li>
+        <li>откуда берутся ссоры по кругу;</li>
+        <li>зачем он вообще дан вам в этой жизни.</li>
+      </ul>
+      <p class="def">Здесь видно не только как вы резонируете, но и <b>как ваши жизни реально пересекаются по событиям</b>.</p>
       <p class="def"><b>Синастрия — для отношений с историей.</b> Если встреча совсем свежая и хочется понять, ваше ли это, — начните с <a href="otnosheniya.html" style="color:var(--accent)">Кода взаимности</a>.</p>
       <details>
         <summary>Что внутри разбора <span class="plus">+</span></summary>
@@ -683,14 +797,16 @@
           <p class="def">Не только понимание, но и буквальные скрипты: как говорить с ним так, чтобы он слышал, и золотые правила именно вашей пары. Психология без инструмента — половина работы.</p>
         </div>
       </details>
-      <div class="vprice"><div class="vp-what"><span class="vp-label">из чего складывается</span>две карты полностью и двойной анализ наложений · не меньше двух часов подкаста · Книга о вашей паре</div><div class="vp-num">18&nbsp;000&nbsp;₽</div></div>
+      <div class="vprice"><div class="vp-what"><span class="vp-label">из чего складывается</span><span class="vp-i">2 карты полностью и двойной анализ наложений</span><span class="vp-i">не меньше 2 часов подкаста</span><span class="vp-i">Книга о вашей паре</span></div><div class="vp-num">18&nbsp;000&nbsp;₽</div></div>
     </article>
 
     <article class="rcard t-kod" id="kod-vzaimnosti">
       <span class="rtag">отношения · любая свежая встреча</span>
       <h3>Код взаимности <span class="qt">«Понять его природу, свою — и то, что вы друг для друга»</span></h3>
       <p class="rhook">Подходите ли вы друг другу — и насколько это ваше. Понять ещё на старте.</p>
-      <p class="def">Для любой новой встречи — даже если вы познакомились неделю назад. Я накладываю его карту на вашу и смотрю, как его энергии влияют именно на вас: где вам с ним легко, где — с усилием, а где вы расходитесь. И как вам быть с ним, <b>не теряя себя</b>. Ваше точное время рождения нужно обязательно, его — желательно.</p>
+      <p class="def"><b>Для любой новой встречи</b> — даже если вы познакомились неделю назад.</p>
+      <p class="def">Я накладываю его карту на вашу и смотрю, как его энергии влияют именно на вас: где вам с ним легко, где — с усилием, а где вы расходитесь. И как вам быть с ним, <b>не теряя себя</b>.</p>
+      <p class="def muted">Ваше точное время рождения нужно обязательно, его — желательно.</p>
       <details>
         <summary>Что внутри разбора <span class="plus">+</span></summary>
         <div class="answer">
@@ -702,18 +818,20 @@
           <p class="def">Ваш клей — на чём вы держитесь. И честная сверка: где сходитесь легко, где — с усилием, а где расходитесь.</p>
           <p class="term">Ключи под ваш вопрос.</p>
           <p class="def">Конкретные ходы именно с этим человеком — при ссорах, охлаждении, «то тёплый, то пропадает» — и с чего начать уже сейчас.</p>
-          <p class="def muted" style="margin-top:1rem">Формат: подкаст из трёх частей, примерно по 15 минут (около 45 минут вместе), и PDF «Ваш код взаимности».</p>
+          <p class="def muted" style="margin-top:1rem">Формат: подкаст из 3 частей, по ≈15 минут (≈45 минут вместе), и PDF «Ваш код взаимности».</p>
         </div>
       </details>
       <div class="cta-row" style="margin-top:1rem"><a class="btn btn-ghost" href="otnosheniya.html">Подробнее об отношениях →</a></div>
-      <div class="vprice"><div class="vp-what"><span class="vp-label">из чего складывается</span>ваша карта и наложение его карты · три подкаста примерно по 15 минут · PDF «Ваш код взаимности»</div><div class="vp-num">5&nbsp;000&nbsp;₽</div></div>
+      <div class="vprice"><div class="vp-what"><span class="vp-label">из чего складывается</span><span class="vp-i">ваша карта и наложение его карты</span><span class="vp-i">3 подкаста по ≈15 минут</span><span class="vp-i">PDF «Ваш код взаимности»</span></div><div class="vp-num">5&nbsp;000&nbsp;₽</div></div>
     </article>
 
     <article class="rcard t-prog" id="prognostika">
       <span class="rtag">сценарий года</span>
       <h3>Прогностика <span class="qt">«Сценарий и ресурс года»</span></h3>
       <p class="rhook">Не «что меня ждёт», а «чего просит это время» — и почему сейчас всё именно так.</p>
-      <p class="def">Будущее здесь не предсказывают и дат не «подбирают». Я не оракул, я синоптик: вы понимаете сценарий своего года — какую задачу ставит перед вами это время и чего оно от вас просит. Это снимает главную тревогу: «почему у меня всё сыпется, а у других расцветает». Чаще всего — не сыпется. Просто у вас сейчас другая глава.</p>
+      <p class="def"><b>Я не оракул, я синоптик.</b> Будущее здесь не предсказывают — здесь читают погоду вашего времени: какую задачу ставит перед вами этот год и чего он от вас просит.</p>
+      <p class="def">Это снимает главную тревогу: «почему у меня всё сыпется, а у других расцветает». Чаще всего — не сыпется. Просто у вас сейчас другая глава.</p>
+      <p class="def">А если впереди важное начало — <b>найдём наилучшее окно для старта</b>.</p>
       <details>
         <summary>Что внутри разбора <span class="plus">+</span></summary>
         <div class="answer">
@@ -724,54 +842,83 @@
           <p class="term">Почему сейчас именно так — и почему это нормально.</p>
           <p class="def">Если ваше время — затишье и трансформация, а у других вокруг расцвет, это не значит, что «с вами что-то не так». У каждого своя глава. И закрытая сейчас дверь не отменяет той, что откроется потом.</p>
           <p class="term">Где переждать, а где опереться на время.</p>
-          <p class="def">Где сейчас стоит беречь силы и не биться в стену, а где время само вас поддержит. Без «золотых дат» — общим характером периода.</p>
+          <p class="def">Где сейчас стоит беречь силы и не биться в стену, а где время само вас поддержит.</p>
+          <p class="term">Окна для важных начинаний.</p>
+          <p class="def">Запуск дела, переезд, новый проект, важное решение — я рассчитываю под вашу карту <b>наиболее благоприятные окна для старта и планирования</b>. Это расчёт, а не гарантия: я показываю, когда ветер попутный, а идёте вы сами.</p>
         </div>
       </details>
-      <p class="def muted">По уже назначенному событию или конкретному вопросу можно посмотреть, как складывается погода. Но я не подбираю «удачные даты» и не обещаю исходов — решение всегда за вами.</p>
-      <div class="vprice"><div class="vp-what"><span class="vp-label">из чего складывается</span>полная карта года и её наложение на натал · подкаст-разбор по модулям · Книга о вашем годе</div><div class="vp-num">15&nbsp;000&nbsp;₽</div></div>
+      <p class="def muted">Хороший синоптик не обещает солнце на ваш день рождения. Он говорит, в какие дни выходить в море, а в какие — переждать на берегу. Руль при этом всегда у вас.</p>
+      <div class="vprice"><div class="vp-what"><span class="vp-label">из чего складывается</span><span class="vp-i">полная карта года и её наложение на натал</span><span class="vp-i">подкаст-разбор по модулям</span><span class="vp-i">Книга о вашем годе</span></div><div class="vp-num">15&nbsp;000&nbsp;₽</div></div>
     </article>
 
     <div style="margin-top:2.6rem">
-      <p class="eyebrow">прицельно · пять линз</p>
+      <p class="eyebrow">прицельно · 5 линз</p>
       <h2 style="margin-bottom:.8rem">Когда болит одна точка — незачем просвечивать всё.</h2>
-      <p>Нужен прицельный разбор одной сферы на максимальной глубине. <b>Линза не беднее флагмана — она концентрированнее.</b></p>
+      <p>Линза — это <b>прицельный фокус на одну тему</b>, самую актуальную для вас сейчас. Мы сознательно не уходим во всё остальное, чтобы вся глубина досталась главному.</p>
+      <p class="miniq">Рассеянный свет греет комнату. Собранный — режет металл.</p>
     </div>
 
     <article class="rcard t-fin" id="finansovaya">
       <span class="rtag">деньги</span>
       <h3>Финансовая <span class="qt">«Где мои деньги»</span></h3>
       <p class="rhook">Я читаю человека, а не рынок.</p>
-      <p class="def">Один срез — деньги, но целиком и на всю глубину. Всё, что не про деньги, здесь фоном, и это сознательно.</p>
+      <p class="def"><b>Один срез — деньги, но целиком и на всю глубину.</b></p>
+      <p class="def">Всё, что не про деньги, здесь фоном. И это сознательный выбор: так у главной темы появляется место, чтобы раскрыться полностью.</p>
       <details>
         <summary>Что внутри разбора <span class="plus">+</span></summary>
         <div class="answer">
-          <p class="def">Сюда приходят из четырёх разных точек, и работа настраивается под вашу. <b>В ресурсе</b> — база есть, нужен следующий уровень и понимание, на чём его строить. <b>В переходе</b> — меняете модель, нишу или роль и хотите понять, выдержит ли это ваша конструкция. <b>В рассыпании</b> — доход есть, но утекает и не собирается. <b>В кризисе</b> — земля ушла из-под ног, и нужно понять, что менять, чтобы деньги снова закрутились, и как это ложится на ваш нынешний год.</p>
-          <p class="def"><b>Два слоя анализа.</b> В карте — ваш канал дохода и чем поставлен потолок, чужие и привлечённые деньги, профиль риска, модель заработка, нужна ли вам публичность и какой ценой. Во времени — какая фаза идёт сейчас и что она открывает, когда сдвигается ваш канал, в какой момент менять модель и как нынешний спад или рост ложатся на ближайший год. Отдельно — переход сорока.</p>
-          <p class="def">В кризисе действует отдельное правило: никаких «потерпите до лучших времён» и никаких обещаний суммы и даты, когда наладится. Только то, что можно сделать от нынешней точки.</p>
+          <p class="sub-h">С чем приходят</p>
+          <p class="def">Сюда приходят из 4 разных точек — и работа настраивается под вашу:</p>
+          <ul class="dots">
+            <li><b>В ресурсе</b>База есть, нужен следующий уровень и понимание, на чём его строить.</li>
+            <li><b>В переходе</b>Меняете модель, нишу или роль и хотите понять, выдержит ли это ваша природа.</li>
+            <li><b>В рассыпании</b>Доход есть, но утекает и не собирается.</li>
+            <li><b>В кризисе</b>Земля ушла из-под ног — и нужно понять, что менять, чтобы деньги снова закрутились, и как это ложится на ваш нынешний год.</li>
+          </ul>
+          <p class="sub-h">Что смотрим в карте</p>
           <p class="term">Расхождение — ради чего всё и делается.</p>
-          <p class="def">Между тем, как вы зарабатываете сейчас, и тем, что поддерживает ваша карта. Почти у каждого, кто упёрся в потолок, эти две вещи не совпадают: модель дохода требует от вас самого трудного и не задействует самое сильное. Отсюда усталость при нормальных деньгах и ощущение «я всё делаю правильно, а не идёт». Это и есть ответ на вопрос, почему чужие схемы на вас не работают.</p>
+          <p class="def">Между тем, как вы зарабатываете сейчас, и тем, что поддерживает ваша карта. Почти у каждого, кто упёрся в потолок, эти 2 вещи не совпадают: модель дохода требует от вас самого трудного и не задействует самое сильное.</p>
+          <p class="def">Отсюда усталость при нормальных деньгах и ощущение «я всё делаю правильно, а не идёт». <b>Это и есть ответ на вопрос, почему чужие схемы на вас не работают.</b></p>
           <p class="term">Через что приходит ваш ресурс — и где потолок.</p>
           <p class="def">Ваш собственный канал дохода и то, чем именно поставлен потолок. Это почти никогда не «мало стараетесь».</p>
           <p class="term">Чужие деньги и ваш профиль риска.</p>
           <p class="def">На какие деньги вы можете опираться — партнёрские, заёмные, вложенные — и сколько неопределённости вы выносите, прежде чем начнёте принимать плохие решения.</p>
           <p class="term">Публичность.</p>
           <p class="def">Нужна ли она вам вообще и какой ценой она вам даётся. Иногда честный ответ — «вам туда не надо», и он экономит годы.</p>
+          <p class="sub-h">Что смотрим во времени</p>
+          <ul class="dots">
+            <li><b>Какая фаза идёт сейчас</b>и что она открывает.</li>
+            <li><b>Когда сдвигается ваш канал</b>и в какой момент менять модель.</li>
+            <li><b>Как нынешний спад или рост</b>ложатся на ближайший год.</li>
+          </ul>
           <p class="term">Стратегия — от той точки, где вы стоите.</p>
           <p class="def">Не «с идеальной позиции», а от реальной: что сейчас в фазе, а что подождёт, и что делается первым.</p>
-          <p class="term">Отдельный вход: переход сорока.</p>
-          <p class="def">Внешне всё в порядке — дело идёт, деньги есть, — а внутри ровное «дальше так нельзя». Это не выгорание и не неблагодарность: закончился отрезок, на котором ваша модель работала. Разбираем, что именно исчерпалось, куда смещается канал дальше и выдержит ли карта смену модели.</p>
-          <p class="def muted">Цена зависит не от темы, а от объёма работы. Финансовая берёт денежные блоки натала и прогностику по этой теме — без предназначения, отношений и остальных блоков полного разбора; поэтому она дешевле прогноза года целиком.</p>
-          <p class="def muted" style="margin-top:1rem">Чего здесь нет: инструментов, активов, сумм и дат под сделку. Я не оцениваю рынок и не заменяю бухгалтера или юриста.</p>
+          <p class="sub-h">Отдельный вход · переход 40+</p>
+          <p class="def">Внешне всё в порядке: дело идёт, деньги есть. А внутри — ровное <b>«дальше так нельзя»</b>.</p>
+          <p class="def">Это не выгорание и не неблагодарность. Закончился отрезок, на котором ваша модель работала. Здесь мы разбираем:</p>
+          <ul class="dots">
+            <li><b>Что именно исчерпалось</b>и почему прежнее больше не держит.</li>
+            <li><b>Куда смещается ваш канал</b>на следующий отрезок жизни.</li>
+            <li><b>Выдержит ли карта смену модели</b>и с чего её начинать.</li>
+          </ul>
+          <p class="def"><b>В кризисе — отдельное правило.</b> Никаких «потерпите до лучших времён» и никаких обещаний суммы и даты, когда наладится. Только то, что можно сделать от нынешней точки.</p>
+          <div class="focus-note">
+            <p class="sub-h">Почему только деньги</p>
+            <p class="def">Предназначение, отношения и остальные блоки полного разбора мы здесь <b>намеренно не трогаем</b>. Не чтобы сделать работу короче, а чтобы освободить всё место для главного.</p>
+            <p class="def">Деньги разбираются глубже и детальнее, чем позволил бы любой общий разбор: <b>с учётом вашей ниши, вашего дела и точки, в которой вы стоите сейчас</b>. Узкий фокус здесь не экономия. Это точность.</p>
+          </div>
+          <p class="def muted">Чего здесь нет: подбора инструментов и активов, обещаний сумм. Я не оцениваю рынок и не заменяю бухгалтера или юриста.</p>
         </div>
       </details>
-      <div class="vprice"><div class="vp-what"><span class="vp-label">из чего складывается</span>денежные блоки натала и прогностика по теме денег</div><div class="vp-num">15&nbsp;000&nbsp;₽</div></div>
+      <div class="vprice"><div class="vp-what"><span class="vp-label">из чего складывается</span><span class="vp-i">деньги в вашей карте — вглубь, с учётом ниши</span><span class="vp-i">прогностика по теме денег</span></div><div class="vp-num">15&nbsp;000&nbsp;₽</div></div>
     </article>
 
     <article class="rcard t-teen" id="podrostkovaya">
       <span class="rtag">подросток · выбор пути</span>
       <h3>Подростковая <span class="qt">«Куда идти моему подростку»</span></h3>
       <p class="rhook">Не «кем ты станешь», а «что из этого твоё на самом деле».</p>
-      <p class="def">Для тех, кто поступает, ищет первую работу или всерьёз прикидывает, какие сферы рассматривать. Это профориентация — только не по тестам на «кем вы хотите быть», а по устройству. Работаем не с абстрактным предназначением, а с живыми гипотезами: есть два-три варианта, вкусы, интересы, родительские ожидания — и надо понять, какой из них выигрышнее.</p>
+      <p class="def"><b>Для тех, кто поступает, ищет первую работу</b> или всерьёз прикидывает, какие сферы рассматривать.</p>
+      <p class="def">Это профориентация — только не по тестам «кем вы хотите быть», а по устройству. Работаем с живыми гипотезами: есть 2–3 варианта, вкусы, интересы, родительские ожидания — и надо понять, какой из них выигрышнее.</p>
       <details>
         <summary>Что внутри разбора <span class="plus">+</span></summary>
         <div class="answer">
@@ -787,22 +934,36 @@
           <p class="def">Зажимы, страх ошибки, «у меня всё равно не получится», сравнение с другими. Ни одна трудность не называется без выхода к ней.</p>
           <p class="term">Среды и направления, а не ярлык профессии.</p>
           <p class="def">Кластер, в котором его устройство работает на своей частоте: какие сферы, какой формат обучения, какая среда вытаскивает его наверх, а какая гасит.</p>
-          <p class="def muted" style="margin-top:1rem">Два формата на выбор. Тет-а-тет для самого подростка — тогда всё, чем он поделится, остаётся между нами, и его секреты я не раскрываю. Или работа с мамой — как понять своего подростка и найти к нему подход, даже если отношения сейчас натянутые.</p>
+          <p class="sub-h">2 формата на выбор</p>
+          <ul class="dots">
+            <li><b>Тет-а-тет для самого подростка</b>Всё, чем он поделится, остаётся между нами, и его секреты я не раскрываю.</li>
+            <li><b>Работа с мамой</b>Как понять своего подростка и найти к нему подход, даже если отношения сейчас натянутые.</li>
+          </ul>
         </div>
       </details>
-      <div class="vprice"><div class="vp-what"><span class="vp-label">из чего складывается</span>одна карта · его гипотезы, способ учиться, среды и направления</div><div class="vp-num">12&nbsp;000&nbsp;₽</div></div>
+      <div class="vprice"><div class="vp-what"><span class="vp-label">из чего складывается</span><span class="vp-i">одна карта</span><span class="vp-i">его гипотезы, способ учиться, среды и направления</span></div><div class="vp-num">12&nbsp;000&nbsp;₽</div></div>
     </article>
 
     <article class="rcard t-mom" id="mat-i-ditya">
       <span class="rtag">ребёнок · любой возраст</span>
       <h3>Мать и дитя <span class="qt">«Инструкция к моему ребёнку»</span></h3>
       <p class="rhook">Его поведение — не претензия к вам. Это просьба.</p>
-      <p class="def">Не карта его судьбы и не прогноз, кем он вырастет. Четыре вопроса, и только они: кто он по устройству, что ему нужно именно от вас, что вам стоит в себе включить, а что дозировать, и зачем вы друг другу.</p>
+      <p class="def">Не карта его судьбы и не прогноз, кем он вырастет. <b>4 вопроса, и только они:</b></p>
+      <ul class="dots flat">
+        <li>кто он по устройству;</li>
+        <li>что ему нужно именно от вас;</li>
+        <li>что вам стоит в себе включить, а что дозировать;</li>
+        <li>зачем вы друг другу.</li>
+      </ul>
       <details>
         <summary>Что внутри разбора <span class="plus">+</span></summary>
         <div class="answer">
           <p class="def"><b>Работают обе карты.</b> Его — целиком: устройство, какую мать он просит, как учится и чем его хвалить, где включается и где нужна структура. Ваша — в той части, что работает в воспитании: что вам стоит включать, а что дозировать. И наложение: где между вами возникает напряжение и что вы даёте друг другу.</p>
-          <p class="def">Сюда приходят с двумя вещами. «Я не понимаю своего ребёнка — мы говорим на разных языках, и я не знаю, как найти общий». И: «я вижу, что в нём что-то есть, — хочу понять, в чём его сила и как её раскрыть, не сломав».</p>
+          <p class="def">Сюда приходят с 2 запросами:</p>
+          <ul class="dots flat">
+            <li>«Я не понимаю своего ребёнка — мы говорим на разных языках, и я не знаю, как найти общий».</li>
+            <li>«Я вижу, что в нём что-то есть, — хочу понять, в чём его сила и как её раскрыть, не сломав».</li>
+          </ul>
           <p class="term">Кто он — полный портрет, до всякого наложения.</p>
           <p class="def">Не «он Близнец, значит общительный». Собирается весь коктейль целиком — и он часто опровергает первое впечатление.</p>
           <p class="term">Какую мать он просит.</p>
@@ -815,50 +976,71 @@
           <p class="def">Самая деликатная часть, и она идёт строго после того, как вы уже поняли устройство ребёнка. Отдельно разводятся трудности характера, где ваше влияние велико, и обстоятельства, где его почти нет, — чтобы вы не получили вину за то, чем не управляете.</p>
           <p class="term">Обмен: что вы даёте ему и что он даёт вам.</p>
           <p class="def">Обязательно обе стороны, и они равны по объёму. Сколько названо мест, где ваша энергия его придавливает, столько же названо тех, где только вы и можете дать ему нужное.</p>
-          <p class="def muted" style="margin-top:1rem">Заканчивается одним шагом на эту неделю. Не списком из семи.</p>
+          <p class="def muted" style="margin-top:1rem">Заканчивается одним шагом на эту неделю. Не списком из 7.</p>
         </div>
       </details>
-      <div class="vprice"><div class="vp-what"><span class="vp-label">из чего складывается</span>две карты и наложение · его портрет, ваша часть и обмен между вами</div><div class="vp-num">15&nbsp;000&nbsp;₽</div></div>
+      <div class="vprice"><div class="vp-what"><span class="vp-label">из чего складывается</span><span class="vp-i">2 карты и наложение</span><span class="vp-i">его портрет, ваша часть и обмен между вами</span></div><div class="vp-num">15&nbsp;000&nbsp;₽</div></div>
     </article>
 
     <article class="rcard t-biz" id="biznes-sinastriya">
       <span class="rtag">дело · деньги · партнёр</span>
       <h3>Бизнес-синастрия <span class="qt">«Стоит ли входить в это дело»</span></h3>
       <p class="rhook">Партнёрство рушится на составе, а не на характерах.</p>
-      <p class="def">Это не разбор отношений с деловым уклоном. Это <b>финансовый анализ связки</b> — для тех, кто запускает проект, входит в долю или уже ведёт дело вдвоём. Один вопрос: выдержит ли денежный канал этих двоих и на каких условиях. Личный слой убран полностью: ни химии, ни совместимости характеров. Седьмой дом здесь — клиенты и переговоры, а не брак.</p>
+      <p class="def">Это не разбор отношений с деловым уклоном. Это <b>финансовый анализ связки</b> — для тех, кто запускает проект, входит в долю или уже ведёт дело вдвоём.</p>
+      <p class="def">Один вопрос: <b>выдержит ли денежный канал этих двоих и на каких условиях.</b> Личный слой убран полностью: ни химии, ни совместимости характеров. 7-й дом здесь — клиенты и переговоры, а не брак.</p>
       <details>
         <summary>Что внутри разбора <span class="plus">+</span></summary>
         <div class="answer">
-          <p class="def"><b>Обе карты разбираются полностью</b> — по восьми одинаковым позициям каждая, — и только потом читается наложение: где замыкаются денежные зоны, чего в составе нет вообще и где связка будет рваться.</p>
+          <p class="def"><b>Обе карты разбираются полностью</b> — по 8 одинаковым позициям каждая, — и только потом читается наложение: где замыкаются денежные зоны, чего в составе нет вообще и где связка будет рваться.</p>
           <p class="def">Работа делается <b>до того, как вложены деньги</b> — или в той точке, где связка уже стоит вам денег каждый месяц.</p>
           <p class="term">Сначала вывод по каждому, потом наложение.</p>
           <p class="def">Обе карты читаются отдельно, и до всякой связки выносится вывод о каждом: пригоден, пригоден при условии — условие называется конкретно, — или не пригоден для этой задачи. Именно для этой, а не «плохой человек». «Наверное, сработаетесь» здесь не существует. Иначе получится красивая таблица пересечений там, где ответ был виден на карте каждого по отдельности.</p>
-          <p class="term">Восемь одинаковых позиций на каждого — чтобы сравнивать по шкале, а не по впечатлению.</p>
+          <p class="term">8 одинаковых позиций на каждого — чтобы сравнивать по шкале, а не по впечатлению.</p>
           <p class="def">Кто он в деле и что реально запускает его в работу. Как он ведёт себя в риске: прыгает или проверяет опору. Через что к нему приходит ресурс. Чего у него нет в зонах денег, операционки и статуса. Как он действует и как спорит. Генератор он или критик. И по какой модели он вообще устроен зарабатывать.</p>
           <p class="term">Чего в вашем составе нет — блок, ради которого всё и делается.</p>
-          <p class="def">Два генератора без критика — фейерверк идей и ноль доведённого. Два критика без генератора — безупречная система, в которой нечего продавать. Никто не держит операционку — и вы оба удивляетесь, почему всё разваливается на исполнении. Называется прямо и сразу с решением: наёмная функция, третий участник или сознательное ограничение масштаба. Дыра в составе не лечится хорошими отношениями.</p>
+          <ul class="dots">
+            <li><b>2 генератора без критика</b>Фейерверк идей и ноль доведённого.</li>
+            <li><b>2 критика без генератора</b>Безупречная система, в которой нечего продавать.</li>
+            <li><b>Никто не держит операционку</b>И вы оба удивляетесь, почему всё разваливается на исполнении.</li>
+          </ul>
+          <p class="def">Называется прямо и сразу с решением: наёмная функция, третий участник или сознательное ограничение масштаба. <b>Дыра в составе не лечится хорошими отношениями.</b></p>
           <p class="term">Где держатся деньги.</p>
           <p class="def">Как замыкаются друг с другом ваши денежные зоны, на чём стоит доход связки и что его питает. Отдельно и всегда — свои это деньги или привлечённые: банк, инвестор, чужие средства под управлением. Это разные механики и разный разбор. И отдельное правило: пустая денежная зона сама по себе не означает ничего — вывод «денег не будет» из пустоты это некомпетентность, а не суровая правда.</p>
           <p class="term">Где будет рваться — и что с этим делать.</p>
           <p class="def">Не «вы разные», а в какой точке и по какому поводу вас разносит, сколько это стоит в деньгах и времени. Дальше не запрет, а регламент: что чинится перестановкой ролей и зон ответственности, а что не чинится и требует структурного решения — партнёрского договора, третьего человека или другой формы участия.</p>
-          <p class="term">Четыре входа — под вашу точку.</p>
-          <p class="def"><b>Подбор:</b> есть несколько кандидатов, и надо понять, кто закрывает ваши дыры, а кто удвоит то, чего у вас и так много. <b>Старт:</b> решение принято — разложить зоны и договориться на берегу. <b>Трение:</b> дело идёт, но вы буксуете об одно и то же и теряете на этом деньги. <b>Расставание:</b> что именно рвётся, чего это будет стоить и на каких условиях связка ещё может жить.</p>
-          <p class="def muted" style="margin-top:1rem">Договорённости на берегу не спасают, если в связке не хватает целой функции: это видно до вложений и почти никогда не видно изнутри. Я называю устройство и условия, а не исход — назову механику и условия, решают те, чьи это деньги. Рынок, нишу и бизнес-план не оцениваю: это другая профессия.</p>
+          <p class="sub-h">4 входа — под вашу точку</p>
+          <ul class="dots">
+            <li><b>Подбор</b>Есть несколько кандидатов, и надо понять, кто закрывает ваши дыры, а кто удвоит то, чего у вас и так много.</li>
+            <li><b>Старт</b>Решение принято — разложить зоны и договориться на берегу.</li>
+            <li><b>Трение</b>Дело идёт, но вы буксуете об одно и то же и теряете на этом деньги.</li>
+            <li><b>Расставание</b>Что именно рвётся, чего это будет стоить и на каких условиях связка ещё может жить.</li>
+          </ul>
+          <p class="def muted" style="margin-top:1rem">Договорённости на берегу не спасают, если в связке не хватает целой функции: это видно до вложений и почти никогда не видно изнутри. Я называю механику и условия, а не исход: решают те, чьи это деньги. Рынок, нишу и бизнес-план не оцениваю: это другая профессия.</p>
         </div>
       </details>
-      <div class="vprice"><div class="vp-what"><span class="vp-label">из чего складывается</span>две карты полностью по восьми позициям и наложение</div><div class="vp-num">18&nbsp;000&nbsp;₽</div></div>
+      <div class="vprice"><div class="vp-what"><span class="vp-label">из чего складывается</span><span class="vp-i">2 карты полностью по 8 позициям и наложение</span></div><div class="vp-num">18&nbsp;000&nbsp;₽</div></div>
     </article>
 
     <article class="rcard t-start" id="zapusk">
       <span class="rtag">если всё стоит</span>
       <h3>Запуск <span class="qt">«Как встать на свои ноги»</span></h3>
       <p class="rhook">С вами всё нормально. Просто механизм ещё не включён — а включается он в понятном порядке.</p>
-      <p class="def">Для человека, у которого всё стоит. Своих денег нет или почти нет, и каждый шаг упирается в чужое решение. Или: начинаю и бросаю, силы не доходят до дела, «я уже забыл, чего хотел». Это не мало мотивации и не лень — не запущен механизм. Вопрос здесь один и очень конкретный: что именно у вас не включено и в каком порядке это включают.</p>
+      <p class="def"><b>Для человека, у которого всё стоит.</b></p>
+      <ul class="dots flat">
+        <li>Своих денег нет или почти нет, и каждый шаг упирается в чужое решение.</li>
+        <li>Или: начинаю и бросаю, силы не доходят до дела, «я уже забыл, чего хотел».</li>
+      </ul>
+      <p class="def">Это не мало мотивации и не лень — не запущен механизм. Вопрос здесь один и очень конкретный: <b>что именно у вас не включено и в каком порядке это включают.</b></p>
       <details>
         <summary>Что внутри разбора <span class="plus">+</span></summary>
         <div class="answer">
           <p class="term">Порядок здесь обратный привычному.</p>
-          <p class="def">Сначала желание — что вообще ваше и чего хочется по-настоящему. Потом действие — маленькое, выполнимое, одно. И только потом устойчивость: то, что не даёт бросить на третьей неделе. Требовать воли от человека, который забыл, чего хочет, бесполезно: воля включается после желания, а не вместо него.</p>
+          <ul class="dots">
+            <li><b>Сначала желание</b>Что вообще ваше и чего хочется по-настоящему.</li>
+            <li><b>Потом действие</b>Маленькое, выполнимое, одно.</li>
+            <li><b>И только потом устойчивость</b>То, что не даёт бросить на 3-й неделе.</li>
+          </ul>
+          <p class="def">Требовать воли от человека, который забыл, чего хочет, бесполезно: <b>воля включается после желания, а не вместо него.</b></p>
           <p class="term">Где стоит ваш двигатель.</p>
           <p class="def">Почему энергия не доходит до действия и куда она уходит вместо этого. И где ваша опора — место, в котором нужен не порыв, а режим и маленькие шаги.</p>
           <p class="term">Что вас держит.</p>
@@ -870,35 +1052,40 @@
           <p class="def muted" style="margin-top:1rem">Работа самостоятельна: вы уходите с разобранной конструкцией, маршрутом и первым шагом. Если по ходу понадобится продолжение — сверить сделанное и поставить следующий шаг, — мы обсудим это отдельно. Навязывать продолжение я не буду.</p>
         </div>
       </details>
-      <div class="vprice"><div class="vp-what"><span class="vp-label">из чего складывается</span>одна карта · маршрут и первый шаг</div><div class="vp-num">12&nbsp;000&nbsp;₽</div></div>
+      <div class="vprice"><div class="vp-what"><span class="vp-label">из чего складывается</span><span class="vp-i">одна карта</span><span class="vp-i">маршрут и первый шаг</span></div><div class="vp-num">12&nbsp;000&nbsp;₽</div></div>
     </article>
 
-    <p class="apex" style="margin-top:2rem">Линза — это не сокращённый флагман. Это другой вопрос, заданный точнее.</p>
+    <p class="apex" style="margin-top:2rem">Линза — не урезанный полный разбор. Это прицельный фокус: всё внимание и вся глубина — на то, что для вас сейчас важнее всего.</p>
   </div>
 </section>
 
 <!-- HOW IT GOES -->
+<div class="sep">✦</div>
 <section id="how">
   <div class="wrap reveal">
-    <h2>Я не делаю разбор. Я беру вас в работу — в своё поле.</h2>
-    <p>Это не «пришлите данные — получите файл». Это сессия с началом и завершением: от первого контакта и живого диалога — до закрытия. Я веду вас весь путь.</p>
-    <p class="term">1. Сначала — вы, а не звёзды.</p>
-    <p class="def">Вы рассказываете свою точку А — где вы сейчас, что болит, чего хочется. Честно, как есть. И весь разбор строится <b>вокруг вашего главного сегодняшнего вопроса</b> — не «вообще про карту», а точечно про то, что болит именно сейчас.</p>
-    <p class="miniq">Карта оживает только тогда, когда ложится на вашу настоящую жизнь.</p>
-    <p class="term">2. Живой диалог.</p>
-    <p class="def">Не анкета, а разговор. Я задаю точные вопросы — и размытое «что-то не так» проступает <b>ясной картиной</b>.</p>
-    <p class="term">3. Подкаст-разбор — голосом, по модулям.</p>
-    <p class="def">Не сырые голосовые, а полноценный аудио-разбор, разложенный по модулям: <b>концентрат без воды</b>. На живом созвоне половина времени уходит на разговоры — здесь только суть, и вы слушаете в своём темпе, переслушивая самое важное.</p>
-    <p class="def">И голос здесь — не просто носитель смысла. Я записываю разбор только <b>из наполненного состояния</b>, никогда на бегу. Спокойный, собранный тон считывает нервная система — поэтому записи хочется переслушивать: они возвращают в опору, а не только информируют.</p>
-    <p class="miniq">Это не запись разговора. Это концентрат про вас, который можно переслушивать.</p>
-    <p class="term">4. Точность, на которую можно опереться.</p>
-    <p class="def">В основе каждого вывода — расчёт, <b>выверенный до градуса</b>. Ничего важного не теряется: вы получаете не «впечатление от карты», а выверенную картину.</p>
-    <p class="term">5. И Книга о вас.</p>
-    <p class="def">В финале — PDF на 15–20 страниц, написанный про вас одного. Не конспект, а то, что хочется перечитывать.</p>
+    <p class="eyebrow">как я вас веду</p>
+    <h2>Какой бы разбор вы ни выбрали, дальше всё идёт по одному пути.</h2>
+    <p class="lead">Я не делаю разбор «по данным». <b>Я беру вас в работу — в своё поле</b>: от первого контакта и живого диалога до закрытия. Вот как это выглядит, шаг за шагом.</p>
+    <ol class="path">
+      <li><p class="term">Сначала — вы, а не звёзды.</p><p class="def">Вы рассказываете свою точку А: где вы сейчас, что болит, чего хочется. Весь разбор строится <b>вокруг вашего главного сегодняшнего вопроса</b>, а не «вообще про карту».</p></li>
+      <li><p class="term">Живой диалог.</p><p class="def">Не анкета, а разговор. Я задаю точные вопросы — и размытое «что-то не так» проступает <b>ясной картиной</b>.</p></li>
+      <li><p class="term">Подкаст-разбор — голосом, по модулям.</p><p class="def">Не сырые голосовые, а полноценный аудио-разбор: <b>концентрат без воды</b>. Вы слушаете в своём темпе и переслушиваете самое важное.</p>
+        <details class="more-d"><summary>Почему голосом — и что происходит во время записи</summary><div class="answer">
+          <p class="def">На живом созвоне половина времени уходит на разговоры — здесь только суть. Я записываю разбор только <b>из наполненного состояния</b>, никогда на бегу: спокойный, собранный тон считывает нервная система, поэтому записи хочется переслушивать.</p>
+          <p class="def">И это не только работа со смыслами. Я много лет работаю как энергопрактик, и во время записи <b>кроме работы с сознанием идёт энерготерапевтическая работа</b>: я глубоко погружаюсь в вашу карту и через энергию, намерение и голос запускаю процессы, которые идут глубже слов.</p>
+        </div></details></li>
+      <li><p class="term">Точность, на которую можно опереться.</p><p class="def">В основе каждого вывода — расчёт, <b>выверенный до градуса</b>. Вы получаете не «впечатление от карты», а выверенную картину.</p></li>
+      <li><p class="term">И Книга о вас.</p><p class="def">В финале — PDF на 15–20 страниц, написанный про вас одного. Не конспект, а то, что хочется перечитывать.</p></li>
+      <li><p class="term">Если вы вернётесь — с той же точки.</p><p class="def">Всё, что мы разобрали, сохраняется. Через полгода или через год мы продолжаем с того места, где остановились, — поэтому второй разбор всегда глубже первого.</p></li>
+    </ol>
     <p class="miniq">В конце у вас остаётся не файл. У вас остаётся книга о себе.</p>
-    <p class="term">6. И если вы вернётесь — с той же точки.</p>
-    <p class="def">Всё, что мы разобрали, сохраняется. Через полгода или через год мы не начинаем заново с рассказа о себе: продолжаем с того места, где остановились. Поэтому второй разбор всегда глубже первого — он стоит на уже сделанной работе, а не рядом с ней.</p>
-    <p class="def muted">Формат: подкаст-разбор по модулям (по 10–20 минут), всего ≈1,5–2 часа концентрированного времени, плюс Книга.</p>
+    <div class="fmt">
+      <span class="fmt-l">формат</span>
+      <span class="chip">подкаст по модулям · по 10–20 минут</span>
+      <span class="chip">всего ≈1,5–2 часа</span>
+      <span class="chip">Книга · 15–20 страниц</span>
+      <span class="chip">голосом, без созвонов</span>
+    </div>
     <div class="cta-row">
       <a class="btn btn-ghost" href="#diagnostika">Начать с диагностики →</a>
     </div>
@@ -909,9 +1096,12 @@
 <section id="berezhno">
   <div class="wrap reveal">
     <p class="eyebrow">бережно и честно</p>
-    <h2>Самый честный страх — «а вдруг найдут что-то ужасное?». Не найдут. Искать нечего.</h2>
-    <p>В человеке нет брака. Поэтому приговоров здесь не выносят — их попросту некому вынести. «Вам не дано», «вы обречены» — такие слова не проходят дальше порога. Я называю механизм — но <b>никогда не вешаю ярлык</b>: первое освобождает, второе калечит.</p>
+    <h2>«А вдруг найдут что-то ужасное?» Не найдут. Искать нечего.</h2>
     <p class="apex">Мы ищем не то, что в вас сломано. Мы ищем то, что в вас так и не услышали.</p>
+    <details class="soft-details"><summary>Почему здесь не бывает приговоров <span class="plus">+</span></summary><div class="answer">
+      <p class="def">В человеке нет брака. Поэтому приговоров здесь не выносят — их попросту некому вынести. «Вам не дано», «вы обречены» — такие слова не проходят дальше порога.</p>
+      <p class="def">Я называю механизм — но <b>никогда не вешаю ярлык</b>: первое освобождает, второе калечит.</p>
+    </div></details>
     <details class="soft-details"><summary>Отдельно — о детях <span class="plus">+</span></summary><div class="answer">
       <p class="def">Детскую карту я не читаю как гадание о будущем. Я не скажу, кем станет ваш ребёнок, не навешу ни ярлыка, ни диагноза. Разбор ребёнка — это не карта его судьбы, а <b>техника безопасности для родителя</b>: как устроена его природа и как не сломать её собственными ожиданиями. С подростком — то же правило, но разговор уже предметный: его реальные варианты, его планы, его первая работа.</p>
       <p class="miniq">Я не предсказываю, кем станет ваш ребёнок. Я помогаю не помешать ему стать собой.</p>
@@ -920,7 +1110,7 @@
     <p>Это фильтр, а не запрет. Я предпочту сказать это сейчас, чем взять деньги за работу, которая вам не подойдёт.</p>
     <ul class="nolist">
       <li><b>Если хочется выговориться и быть услышанным в моменте.</b> Это важно и это лечит — но работает здесь иначе: разбор идёт голосом и в переписке, а не живым разговором в эфире.</li>
-      <li><b>Если нужна дата, когда всё наладится.</b> Её здесь нет. Есть характер вашего времени и понимание, где приложить усилие.</li>
+      <li><b>Если нужна дата, когда всё наладится.</b> Такой даты нет ни у кого честного. Есть характер вашего времени, благоприятные окна и понимание, где приложить усилие.</li>
       <li><b>Если хочется, чтобы решение принесли готовым.</b> Показывается конструкция и стратегия — нажимать придётся вам. Зато это будут ваши кнопки.</li>
       <li><b>Если нужно разрешение на решение, которое уже принято.</b> Я назову механику и цену. Подтверждать задним числом не буду.</li>
       <li><b>Если сейчас нет сил на движение.</b> Разбор будет точным, но так и останется лежать — а вам нужен не текст, а сдвиг. В этом случае я скажу, с чего начать вместо него, даже если это не в мою пользу.</li>
@@ -965,16 +1155,19 @@
         <span class="dp-name">Диагностика</span>
         <span class="dp-num">2 500&nbsp;₽</span>
       </div>
-      <p class="pe-credit">Если в течение двух недель вы идёте в полный разбор, эта сумма <b>полностью вычитается</b> из его стоимости. Для того, кто идёт в глубину, диагностика оказывается бесплатной.</p>
+      <p class="pe-credit">Если в течение 2 недель вы идёте в полный разбор, эта сумма <b>полностью вычитается</b> из его стоимости. Для того, кто идёт в глубину, диагностика оказывается бесплатной.</p>
     </div>
 
-    <p style="margin-top:1.6rem">После диагностики я даю вам пространство: прислушаться к себе и решить, идёте ли вы дальше. Я не пишу «ну что, надумали?», не напоминаю и не тороплю.</p>
-    <p>Но и не исчезаю: решили — напишите, и мы продолжим с того же места. Две недели здесь не формальность. Диагностика сделана под ваш сегодняшний момент и работает, пока этот момент длится: через полгода это уже другая картина — и другая работа.</p>
+    <details class="soft-details" style="margin-top:1.6rem"><summary>Что после диагностики <span class="plus">+</span></summary><div class="answer">
+    <p>После диагностики я даю вам пространство: прислушаться к себе и решить, идёте ли вы дальше. Я не пишу «ну что, надумали?», не напоминаю и не тороплю.</p>
+    <p>Но и не исчезаю: решили — напишите, и мы продолжим с того же места. 2 недели здесь не формальность. Диагностика сделана под ваш сегодняшний момент и работает, пока этот момент длится: через полгода это уже другая картина — и другая работа.</p>
+    </div></details>
+    <details class="soft-details"><summary>О цене — честно <span class="plus">+</span></summary><div class="answer">
     <div class="price-note">
-      <p class="vp-label">о цене — честно</p>
       <p class="def">Стоимость каждой работы — в её карточке, рядом с тем, из чего она складывается. Она отражает <b>глубину работы</b> и то, что я беру вас в сопровождение, а не количество минут.</p>
-      <p class="def muted">Диагностика засчитывается в полные разборы и линзы. Код взаимности — отдельная работа, в него она не засчитывается. Если в течение двух недель после Кода взаимности вы идёте в синастрию, его стоимость вычитается из синастрии.</p>
+      <p class="def muted">Диагностика засчитывается в полные разборы и линзы. Код взаимности — отдельная работа, в него она не засчитывается. Если в течение 2 недель после Кода взаимности вы идёте в синастрию, его стоимость вычитается из синастрии.</p>
     </div>
+    </div></details>
     <p class="apex">Диагностика не заменяет разбор. Она делает его осмысленным: вы идёте в глубину, уже понимая, за чем.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="#contact">Начать с диагностики</a>
@@ -989,7 +1182,7 @@
     <details><summary>С чего начать, если я сомневаюсь? <span class="plus">+</span></summary><div class="answer">С <a href="#diagnostika" style="color:var(--accent)">диагностики</a>. Это мини-разбор за 2 500 ₽: вы получаете ответы на свой вопрос, слышите, как я работаю, — и только потом решаете, идти ли глубже. Если идёте, эта сумма вычитается из полного разбора.</div></details>
     <details><summary>Это же не гадание? Я скептик. <span class="plus">+</span></summary><div class="answer">Хорошо, что скептик — здесь это плюс. Я не предсказываю и не уговариваю верить. В основе — ваша реальная карта и точный расчёт, а не «мне так видится». Принимать на веру ничего не нужно.</div></details>
     <details><summary>Нужны ли точные дата, время и место рождения? <span class="plus">+</span></summary><div class="answer">Да, и чем точнее время — тем глубже разбор. Не знаете точное время — не страшно, обсудим, что можно сделать. Честное «не знаю» лучше выдуманных данных.</div></details>
-    <details><summary>Вы предскажете моё будущее? <span class="plus">+</span></summary><div class="answer">Нет — и это к лучшему. Я не торгую фиксированными датами судьбы. Я показываю, какое время впереди и где ваши окна возможностей, чтобы выбирали вы.</div></details>
+    <details><summary>Вы предскажете моё будущее? <span class="plus">+</span></summary><div class="answer">Нет — я не оракул, я синоптик. Я показываю, какое время впереди, и могу рассчитать благоприятные окна для важных начинаний. Это расчёт, а не гарантия: выбирать и действовать — вам.</div></details>
     <details><summary>Чем это отличается от работы с психологом? <span class="plus">+</span></summary><div class="answer">Психолог идёт к вам через ваш рассказ — долгий и ценный путь. Карта показывает структуру сразу: почему вы устроены именно так. Это не замена терапии, а оптика, которая экономит годы догадок.</div></details>
     <details><summary>Чем Код взаимности отличается от синастрии? <span class="plus">+</span></summary><div class="answer">Код взаимности — чтобы на раннем этапе понять, подходите ли вы друг другу и насколько это ваше: я накладываю его карту на вашу и смотрю, как он влияет на вас. Синастрия — для отношений с историей: обе карты полностью, кто вы друг для друга во всех сферах жизни. <a href="otnosheniya.html" style="color:var(--accent)">Подробно — на странице «Отношения»</a>.</div></details>
     <details><summary>Нужно ли его время рождения и согласие? <span class="plus">+</span></summary><div class="answer">Для Кода взаимности согласие не нужно, а его время желательно: с ним разбор намного точнее. Без времени мы смотрим общий коктейль его энергий и то, как он влияет на вас. Ваше точное время нужно обязательно. Для синастрии нужно точное время рождения обоих.</div></details>
@@ -1016,6 +1209,8 @@
     <p class="sig">— Екатерина</p>
   </div>
 </section>
+
+<a class="to-list" id="tolist" href="#products" aria-label="К списку разборов">↑ Все разборы</a>
 
 <footer>
   Проект «Трансформация [Путь к себе]» &nbsp;—&nbsp; Екатерина Выменко · трансформационный астропсихолог
@@ -1087,6 +1282,37 @@
   if(!("IntersectionObserver" in window)){return;}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("lit");io.unobserve(e.target);}});},{threshold:.35});
   cards.forEach(function(c){io.observe(c);});
+})();
+</script>
+
+<script>
+(function(){
+  var navh=function(){var n=document.querySelector('.nav');return n?n.offsetHeight:64};
+  document.querySelectorAll('details').forEach(function(d){
+    if(d.classList.contains('pick-d'))return;
+    var box=d.querySelector(':scope > .answer');
+    if(!box||box.textContent.length<420)return;
+    var b=document.createElement('button');b.type='button';b.className='fold-close';
+    b.innerHTML='Свернуть <span aria-hidden="true">↑</span>';
+    b.addEventListener('click',function(){
+      var s=d.querySelector('summary');d.open=false;
+      var top=s.getBoundingClientRect().top;
+      if(top<navh()||top>window.innerHeight*.7){window.scrollTo({top:window.scrollY+top-navh()-18,behavior:'smooth'});}
+      s.focus({preventScroll:true});
+    });
+    box.appendChild(b);
+  });
+})();
+</script>
+<script>
+(function(){
+  var p=document.getElementById('products'),pick=p&&p.querySelector('.pick-d'),b=document.getElementById('tolist');
+  if(!p||!b)return;
+  var f=function(){var r=p.getBoundingClientRect(),q=pick.getBoundingClientRect();
+    b.classList.toggle('on',q.bottom<0&&r.bottom>window.innerHeight*.6);};
+  window.addEventListener('scroll',f,{passive:true});f();
+  b.addEventListener('click',function(e){e.preventDefault();pick.open=true;
+    var n=document.querySelector('.nav');window.scrollTo({top:window.scrollY+pick.getBoundingClientRect().top-(n?n.offsetHeight:64)-16,behavior:'smooth'});});
 })();
 </script>
 </body>
