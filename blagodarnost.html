@@ -56,8 +56,8 @@ header{position:sticky;top:0;z-index:20;background:rgba(251,247,240,.94);backdro
 .btn.ghost:hover{background:var(--beige)}
 
 .rule{margin:8px 0 34px;padding:26px 28px;background:var(--white);border:1px solid var(--line);border-left:4px solid var(--honey);border-radius:14px}
-.rule p{font-family:"Playfair Display",serif;font-size:22px;line-height:1.45;color:var(--brown);margin:0}
-.rule p+p{font-family:"Nunito Sans",sans-serif;font-size:16.5px;color:var(--soft);margin-top:10px}
+.rule p{font-family:"Nunito Sans",sans-serif;font-weight:700;font-size:19.5px;line-height:1.5;color:var(--brown);margin:0}
+.rule p+p{font-family:"Nunito Sans",sans-serif;font-weight:400;font-size:16.5px;color:var(--soft);margin-top:10px}
 
 .steps{display:grid;gap:14px;margin:0 0 34px;padding:0;list-style:none;counter-reset:s}
 .steps li{position:relative;padding:20px 22px 20px 74px;background:var(--white);border:1px solid var(--line);border-radius:14px;counter-increment:s}
@@ -160,6 +160,24 @@ em{font-family:"Nunito Sans",system-ui,sans-serif;font-style:normal;font-weight:
 .thanks p{max-width:560px;margin-left:auto;margin-right:auto}
 .thanks .sign{font-size:21px;line-height:1.55;margin-top:30px;font-style:normal;font-weight:600}
 @media(max-width:700px){.bar nav{-webkit-mask-image:linear-gradient(90deg,#000 78%,transparent);mask-image:linear-gradient(90deg,#000 78%,transparent);padding-right:24px}}
+.guide{display:grid;grid-template-columns:200px 1fr;gap:30px;align-items:center;margin-top:8px;padding:26px;background:var(--white);border:1px solid var(--line);border-radius:16px}
+.guide img{width:100%;height:auto;border-radius:10px;display:block;box-shadow:0 10px 30px rgba(62,48,41,.18)}
+.guide p{font-size:16.5px;color:var(--soft);margin:0 0 12px}
+.guide .btns{margin-top:18px}
+.guide .fine{font-size:14.5px;color:var(--soft);margin-top:14px}
+@media(max-width:640px){.guide{grid-template-columns:1fr;padding:22px}.guide img{max-width:220px;margin:0 auto}}
+.ask{margin:26px 0 6px;padding:24px 26px;background:var(--white);border:1.5px solid var(--honey);border-radius:16px}
+.ask-k{display:block;font:700 12.5px/1 "Nunito Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--honey);margin-bottom:12px}
+.ask p{margin:0;color:var(--soft);font-size:16.5px}
+.ask p.ask-b{font-weight:700;font-size:19.5px;line-height:1.5;color:var(--brown);margin-bottom:10px}
+.card-wide{grid-column:1/-1}
+.dorogo{margin-top:26px;padding:26px 28px;background:var(--white);border:1px solid var(--line);border-left:4px solid var(--honey);border-radius:14px}
+.dorogo h3{font-size:21px;margin:0 0 10px}
+.dorogo p{color:var(--soft);font-size:16.5px;margin:0 0 12px}
+.dorogo ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px}
+.dorogo li{padding:12px 16px;background:var(--cream);border-radius:12px;font-size:16px;line-height:1.55}
+.dorogo li b{color:var(--brown)}
+.dorogo .dorogo-f{font-weight:700;color:var(--brown);margin:0}
 </style>
 </head>
 <body>
@@ -172,6 +190,7 @@ em{font-family:"Nunito Sans",system-ui,sans-serif;font-style:normal;font-weight:
       <a href="#komu">Кому предложить</a>
       <a href="#berezhno">Бережно</a>
       <a href="#rabota">О работе</a>
+      <a href="#putevoditel">Путеводитель</a>
       <a href="#voprosy">Вопросы</a>
       <a href="#napisat">Написать</a>
     </nav>
@@ -198,6 +217,7 @@ em{font-family:"Nunito Sans",system-ui,sans-serif;font-style:normal;font-weight:
     <div class="btns">
       <a class="btn main" href="#komu">Кому и что предложить</a>
       <a class="btn ghost" href="#kak">Как устроена благодарность</a>
+      <a class="btn ghost" href="#putevoditel">Скачать путеводитель</a>
     </div>
   </div>
 </section>
@@ -209,11 +229,11 @@ em{font-family:"Nunito Sans",system-ui,sans-serif;font-style:normal;font-weight:
 
     <div class="rule">
       <p>Я благодарю за первые 2 шага человека ко мне: за первую работу (диагностику или Код взаимности) и за первый большой разбор.</p>
-      <p>Дальше человек идёт со мной сам — ваша рекомендация уже сделала своё дело.</p>
+      <p>А дальше человек идёт своим путём — и я бережно веду его сама.</p>
     </div>
 
     <ol class="steps">
-      <li><b>Человек называет ваше имя — до оплаты</b><span>При записи он говорит, что пришёл от вас. Или вы сами пишете мне заранее: «К вам придёт Маша». Без имени до оплаты благодарность не начисляется — так проще всем.</span></li>
+      <li><b>Мне важно знать, что человек пришёл от вас</b><span>Он может сам сказать об этом при записи. Или вы напишите мне заранее: «К вам придёт Маша». Так ваша рекомендация точно не потеряется.</span></li>
       <li><b>Первая работа — диагностика или Код взаимности: 500 ₽ вам</b><span>Даже если дальше человек не пойдёт. Вы без благодарности не остаётесь.</span></li>
       <li><b>Большой разбор в течение 2 недель после диагностики или Кода — ещё 10% от его стоимости</b><span>Большой разбор — это натал, синастрия, прогностика или любая линза. Если человек сразу пришёл на большой разбор, без диагностики, благодарность та же. Неважно, с чего он начал.</span></li>
     </ol>
@@ -238,7 +258,13 @@ em{font-family:"Nunito Sans",system-ui,sans-serif;font-style:normal;font-weight:
       <div class="fact"><b>Что вы узнаете</b>Только то, что человек пришёл. Всё, что было в работе, остаётся между нами.</div>
     </div>
 
-    <p class="note">Сейчас цены стартовые — проект выходит в мир. Со временем они вырастут, и я скажу об этом заранее, здесь же. Вместе с ценами изменится и благодарность. За людей, пришедших до изменения, — по прежним условиям.</p>
+    <div class="ask">
+      <span class="ask-k">Одна просьба</span>
+      <p class="ask-b">Предупредите меня, что придёт человек от вас, — или пусть он сам скажет при записи, от кого он.</p>
+      <p>Мне не хочется начинать знакомство с вопроса «откуда вы обо мне узнали». Пусть первым звучит ваше имя — так рекомендация точно не потеряется.</p>
+    </div>
+
+    <p class="note">Эти условия действуют до 15 апреля 2027 года. Ближе к этой дате я напишу вам лично: продолжаем так же или что-то меняем. За людей, пришедших до изменений, — по прежним условиям.</p>
   </div>
 </section>
 
@@ -372,6 +398,19 @@ em{font-family:"Nunito Sans",system-ui,sans-serif;font-style:normal;font-weight:
       <div class="card"><h3>Передайте дверь</h3><p>Не пересказывайте метод и не разбирайте подругу по её карте сами. Ваша роль — открыть дверь, дальше мы с ней.</p></div>
       <div class="card"><h3>Благодарность — ваша</h3><p>Не превращайте её в скидку для подруги. Так мы приучаем людей к торгу, а работу — к обесцениванию. Наша задача — донести ценность, а не снизить цену.</p></div>
       <div class="card"><h3>Страница — только для вас</h3><p>Она для тех, кто прошёл со мной глубокую работу. Пожалуйста, не пересылайте её дальше.</p></div>
+      <div class="card card-wide"><h3>В соцсетях — впечатлениями</h3><p>Делиться своими впечатлениями и моими контактами — можно и очень приятно. Только не как реклама: без призывов и обещаний. Коллаборации и совместные проекты — отдельный разговор, напишите мне.</p></div>
+    </div>
+
+    <div class="dorogo">
+      <h3>Если в ответ слышите «дорого»</h3>
+      <p>Это почти никогда не про сумму. Чаще человек ещё не понял, что получит, или боится, что на нём не сработает. Спорить и уговаривать не нужно — достаточно одного честного ответа.</p>
+      <ul>
+        <li><b>Непонятно, за что.</b> Расскажите, что получили вы: не созвон на час, а работу с картой, подкасты и книгу, к которым возвращаются годами.</li>
+        <li><b>Страшно, что не сработает.</b> Предложите начать с диагностики. Если в течение 2 недель человек идёт в большой разбор, её стоимость вычитается полностью.</li>
+        <li><b>Сейчас правда нет возможности.</b> Это нужно уважать. Оставьте мой контакт — человек вернётся, когда будет готов.</li>
+        <li><b>«Это же гороскоп».</b> Не спорьте о вере. Диагностика и есть способ проверить — на себе.</li>
+      </ul>
+      <p class="dorogo-f">Один ответ — и всё. Решение человека остаётся его решением.</p>
     </div>
   </div>
 </section>
@@ -395,6 +434,7 @@ em{font-family:"Nunito Sans",system-ui,sans-serif;font-style:normal;font-weight:
     <h2>Глубина — и с картой, и с энергией</h2>
     <p>Я работаю не только как астропсихолог, но и как энергопрактик. Поэтому каждый разбор — это не «информация в подкастах», а тонкая работа с человеком. Многие чувствуют её ещё до того, как услышат первый подкаст.</p>
     <p><strong>Поэтому мне нужно время.</strong> Я записываю подкасты только из правильного состояния и одновременно беру в работу ограниченное число людей — так глубина остаётся глубиной.</p>
+    <p><strong>Больших разборов в неделю у меня немного.</strong> Работа глубокая, и запись может уходить вперёд. Поэтому, если человек созрел, лучше написать мне заранее — так я спокойно найду для него время.</p>
     <p><strong>Если вы привели нескольких человек сразу,</strong> они записываются, и я беру их в работу по мере того, как освобождаюсь. Каждому я сама напишу, когда подойдёт его время. Так каждый получает меня целиком 🤍</p>
     <p><strong>Формат:</strong> голосом, подкастами — без созвонов. Человек слушает в своём темпе и возвращается к записям, когда нужно.</p>
 
@@ -406,11 +446,30 @@ em{font-family:"Nunito Sans",system-ui,sans-serif;font-style:normal;font-weight:
   </div>
 </section>
 
+<section id="putevoditel" style="background:linear-gradient(180deg,var(--cream),var(--ivory))">
+  <div class="wrap">
+    <span class="kicker">Путеводитель по разборам</span>
+    <h2>Все мои работы — в одном файле</h2>
+    <div class="guide">
+      <a href="putevoditel.pdf" download="Путеводитель по разборам — Екатерина Выменко.pdf"><img src="putevoditel-oblozhka.jpg" alt="Обложка путеводителя по разборам" loading="lazy" width="200" height="283"></a>
+      <div>
+        <p>Здесь каждая работа — на своей странице: с чем ко мне приходят, что открывается в разборе, как он устроен и сколько стоит.</p>
+        <p>Его можно оставить себе — или переслать человеку, о котором вы подумали. Пусть он спокойно полистает сам и найдёт свой вопрос.</p>
+        <div class="btns">
+          <a class="btn main" href="putevoditel.pdf" download="Путеводитель по разборам — Екатерина Выменко.pdf">Скачать путеводитель (PDF)</a>
+          <a class="btn ghost" href="index.html">Открыть сайт</a>
+        </div>
+        <p class="fine">Здесь всегда лежит свежая версия: если я что-то дополняю, файл обновляется. Потеряли — просто скачайте снова.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="voprosy">
   <div class="wrap faq">
     <span class="kicker">Вопросы</span>
     <h2>Коротко о частом</h2>
-    <details><summary>Человек забыл назвать моё имя — что делать?</summary><p>Благодарность начисляется, если имя прозвучало до оплаты. Чтобы ничего не потерялось, напишите мне заранее: «К вам придёт Маша».</p></details>
+    <details><summary>Человек забыл назвать моё имя — что делать?</summary><p>Ничего страшного. Если я узнаю, что человек пришёл от вас, благодарность всё равно придёт к вам. Но чтобы мне не гадать, лучше предупредите заранее: «К вам придёт Маша».</p></details>
     <details><summary>Человек прошёл только диагностику. Мне что-то положено?</summary><p>Да, 500 ₽ — в любом случае, даже если дальше он не пошёл. То же с Кодом взаимности.</p></details>
     <details><summary>Почему на большой разбор — 2 недели?</summary><p>Диагностика или Код показывают человеку его точку А. Пока она свежая, большая работа продолжает начатое. Если человек приходит позже, его жизнь уже успела сдвинуться — это новая работа и его собственный путь ко мне.</p></details>
     <details><summary>Когда вы переводите благодарность?</summary><p>Сразу, как только человек оплатил: 500 ₽ — после диагностики или Кода, 10% — после большого разбора. Ждать, пока он примет решение, не нужно.</p></details>

@@ -632,6 +632,31 @@
     font:600 .86rem/1 var(--sans);color:#241405;text-decoration:none;background:linear-gradient(180deg,#EEC27F,#C68E48);
     box-shadow:0 10px 30px -8px rgba(0,0,0,.6);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .3s,transform .3s}
   .to-list.on{opacity:1;transform:none;pointer-events:auto}
+  .howto{max-width:860px;margin:2.2rem auto 1.6rem;text-align:left}
+  .howto>.contact-label{text-align:center}
+  .howto-l{list-style:none;counter-reset:hw;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;margin:1rem 0 0;padding:0}
+  @media(max-width:700px){.howto-l{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .howto-l li{counter-increment:hw;position:relative;padding:1.05rem 1rem 1rem;border:1px solid rgba(217,160,102,.28);border-radius:14px;background:rgba(217,160,102,.06)}
+  .howto-l li::before{content:counter(hw);display:block;font-family:var(--serif);font-size:1.5rem;color:var(--accent);line-height:1;margin-bottom:.45rem}
+  .howto-l b{display:block;font-size:.98rem;line-height:1.35;margin-bottom:.3rem}
+  .howto-l span{display:block;font-size:.9rem;line-height:1.45;color:var(--muted)}
+  .hero-listen{margin:1.1rem 0 0;text-align:center}
+  .hero-listen a{color:var(--accent);text-decoration:none;font-weight:600;font-size:.98rem;border-bottom:1px solid rgba(217,160,102,.35);padding-bottom:2px}
+  .hero-listen a:hover{border-color:var(--accent)}
+  .voice{display:flex;gap:1.1rem;align-items:flex-start;margin:1.8rem 0 .6rem;padding:1.2rem 1.3rem;border:1px solid rgba(217,160,102,.3);border-radius:16px;background:linear-gradient(135deg,rgba(217,160,102,.10),rgba(217,160,102,.03));scroll-margin-top:90px}
+  .v-play{flex:0 0 auto;width:3.4rem;height:3.4rem;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:linear-gradient(135deg,#76491F,#B9823F,#76491F);color:#FFF4E6;box-shadow:0 8px 24px -10px rgba(217,160,102,.6)}
+  .v-play svg{width:1.45rem;height:1.45rem;fill:currentColor}
+  .v-play .i-pause{display:none}.voice.playing .i-play{display:none}.voice.playing .i-pause{display:inline}
+  .v-body{flex:1;min-width:0}
+  .v-t{margin:0;font-weight:700;color:var(--ink);font-size:1.08rem}
+  .v-s{margin:.2rem 0 .7rem;color:var(--muted);font-size:.93rem;line-height:1.45}
+  .v-bar{display:flex;align-items:center;gap:.8rem}
+  .v-range{flex:1;min-width:0;accent-color:#D9A066;height:4px;cursor:pointer}
+  .v-time{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .v-speed{display:flex;gap:.4rem;margin-top:.6rem}
+  .v-speed button{border:1px solid rgba(217,160,102,.3);background:transparent;color:var(--muted);border-radius:20px;padding:.2rem .65rem;font:600 .8rem var(--sans);cursor:pointer}
+  .v-speed button.on{color:#1a1410;background:#D9A066;border-color:#D9A066}
+  @media(max-width:520px){.voice{padding:1rem}.v-play{width:3rem;height:3rem}}
 </style>
 </head>
 <body>
@@ -675,6 +700,7 @@
       <a class="btn btn-ghost" href="#how">Как проходит разбор</a>
     </div>
     <div class="cta-row hero-rel"><a class="rel-cta" href="otnosheniya.html"><span class="rc-title">Астропсихология отношений</span><span class="rc-sub"><span class="rc-dot"></span>новое направление <span class="rc-arr" aria-hidden="true">→</span></span></a></div>
+    <p class="hero-listen"><a href="#golos">▶&nbsp; Послушать, как я работаю · 2 минуты</a></p>
     <p class="contact">Разбор — голосом, без созвонов. Пока присматриваетесь — <a href="https://t.me/pathoftransformation">Telegram-канал →</a> или <a href="https://vk.ru/pathoftransformation">сообщество ВКонтакте →</a></p>
   </div>
 </header>
@@ -703,7 +729,7 @@
     <div class="trio">
       <div class="tri"><p class="term">Послойность вместо вываливания.</p><p class="def">Вывалить всю карту разом — не помочь, а оглушить. Поэтому разбор идёт <b>слоями</b>, выверенными дозами — в вашем темпе.</p></div>
       <div class="tri"><p class="term">Причина, а не приговор.</p><p class="def">В человеке нет брака. Здесь называют <b>механизм</b>, а не вешают <b>ярлык</b> — и каждый вывод заканчивается дверью, а не точкой.</p></div>
-      <div class="tri"><p class="term">Точность, чувствование и энергия — в одном.</p><p class="def">Расчёт, <b>выверенный до градуса</b>, глубокое чувствование человека и энерготерапевтическая работа голосом. Справочник без чувства — мёртв. Чувство без точности — вода.</p></div>
+      <div class="tri"><p class="term">Точность и чувствование — в одном.</p><p class="def">Расчёт, <b>выверенный до градуса</b>, и глубокое чувствование человека. Справочник без чувства — мёртв. Чувство без точности — вода.</p></div>
     </div>
     <p class="apex">Совет меняет один день. Понимание причины меняет все следующие.</p>
     <div class="cta-row"><a class="btn btn-ghost" href="metod.html">Подробнее о методе →</a></div>
@@ -1081,16 +1107,28 @@
     <p class="eyebrow">как я вас веду</p>
     <h2>Какой бы разбор вы ни выбрали, дальше всё идёт по одному пути.</h2>
     <p class="lead">Я не делаю разбор «по данным». <b>Я беру вас в работу — в своё поле</b>: от первого контакта и живого диалога до закрытия. Вот как это выглядит, шаг за шагом.</p>
+    <div class="voice" id="golos">
+      <button class="v-play" type="button" aria-label="Слушать"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l11-6.5z"/><g class="i-pause"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></g></svg></button>
+      <div class="v-body">
+        <p class="v-t">Послушайте, как я работаю</p>
+        <p class="v-s">Две минуты моим голосом — ещё до того, как вы напишете.</p>
+        <div class="v-bar"><input class="v-range" type="range" min="0" max="1000" value="0" aria-label="Перемотка"><span class="v-time">0:00 / 1:46</span></div>
+        <div class="v-speed" role="group" aria-label="Скорость"><button type="button" data-r="1" class="on">1×</button><button type="button" data-r="1.25">1,25×</button><button type="button" data-r="1.5">1,5×</button></div>
+      </div>
+      <audio preload="none" src="golos.mp3"></audio>
+    </div>
     <ol class="path">
       <li><p class="term">Сначала — вы, а не звёзды.</p><p class="def">Вы рассказываете свою точку А: где вы сейчас, что болит, чего хочется. Весь разбор строится <b>вокруг вашего главного сегодняшнего вопроса</b>, а не «вообще про карту».</p></li>
       <li><p class="term">Живой диалог.</p><p class="def">Не анкета, а разговор. Я задаю точные вопросы — и размытое «что-то не так» проступает <b>ясной картиной</b>.</p></li>
+      <li><p class="term">Погружение — то, чего вы не видите.</p><p class="def">Между нашим разговором и подкастом идёт работа, которую не видно со стороны. Я исследую вашу карту слой за слоем: на большой разбор уходит <b>до 2–3 рабочих дней</b> — и только потом запись. Готовый разбор приходит за 5–7 дней.</p></li>
       <li><p class="term">Подкаст-разбор — голосом, по модулям.</p><p class="def">Не сырые голосовые, а полноценный аудио-разбор: <b>концентрат без воды</b>. Вы слушаете в своём темпе и переслушиваете самое важное.</p>
         <details class="more-d"><summary>Почему голосом — и что происходит во время записи</summary><div class="answer">
           <p class="def">На живом созвоне половина времени уходит на разговоры — здесь только суть. Я записываю разбор только <b>из наполненного состояния</b>, никогда на бегу: спокойный, собранный тон считывает нервная система, поэтому записи хочется переслушивать.</p>
-          <p class="def">И это не только работа со смыслами. Я много лет работаю как энергопрактик, и во время записи <b>кроме работы с сознанием идёт энерготерапевтическая работа</b>: я глубоко погружаюсь в вашу карту и через энергию, намерение и голос запускаю процессы, которые идут глубже слов.</p>
+          <p class="def">А до записи — тишина, которой вы не видите: я глубоко погружаюсь в вашу карту. <b>Это целое исследование, а не беглый взгляд.</b> Поэтому в подкасте нет случайных слов — каждый вывод уже проверен расчётом.</p>
         </div></details></li>
       <li><p class="term">Точность, на которую можно опереться.</p><p class="def">В основе каждого вывода — расчёт, <b>выверенный до градуса</b>. Вы получаете не «впечатление от карты», а выверенную картину.</p></li>
       <li><p class="term">И Книга о вас.</p><p class="def">В финале — PDF на 15–20 страниц, написанный про вас одного. Не конспект, а то, что хочется перечитывать.</p></li>
+      <li><p class="term">2 недели я рядом.</p><p class="def">Не спешите. Информация плотная: захочется переслушать, а вопросы родятся не сразу. <b>2 недели после разбора вы можете писать мне текстом или голосом</b> — и мы спокойно разберём всё, что поднялось.</p></li>
       <li><p class="term">Если вы вернётесь — с той же точки.</p><p class="def">Всё, что мы разобрали, сохраняется. Через полгода или через год мы продолжаем с того места, где остановились, — поэтому второй разбор всегда глубже первого.</p></li>
     </ol>
     <p class="miniq">В конце у вас остаётся не файл. У вас остаётся книга о себе.</p>
@@ -1140,7 +1178,7 @@
   <div class="wrap reveal center">
     <p class="eyebrow">отзывы и истории</p>
     <h2>Отзывы я не собираю на витрину. Они лежат там, где их писали.</h2>
-    <p class="muted">Их пишут своими словами, без правок с моей стороны и без моей просьбы — в открытом обсуждении сообщества, где видно и автора, и дату.</p>
+    <p class="muted">Их пишут своими словами, без правок с моей стороны — в открытом обсуждении сообщества, где видно и автора, и дату.</p>
     <div class="cta-row" style="justify-content:center"><a class="btn btn-ghost" href="https://vk.ru/topic-239613388_68147042">Читать отзывы ВКонтакте →</a></div>
   </div>
 </section>
@@ -1180,6 +1218,7 @@
     <details class="soft-details"><summary>О цене — честно <span class="plus">+</span></summary><div class="answer">
     <div class="price-note">
       <p class="def">Стоимость каждой работы — в её карточке, рядом с тем, из чего она складывается. Она отражает <b>глубину работы</b> и то, что я беру вас в сопровождение, а не количество минут.</p>
+      <p class="def">За каждым подкастом стоит то, чего вы не слышите: <b>погружение в карту и исследование до 2–3 рабочих дней</b>, запись только из наполненного состояния и 2 недели сопровождения после. Это глубокая и энергоёмкая работа, поэтому больших разборов в неделю у меня немного. Отсюда и цена.</p>
       <p class="def muted">Диагностика засчитывается в полные разборы и линзы. Код взаимности — отдельная работа, в него она не засчитывается. Если в течение 2 недель после Кода взаимности вы идёте в синастрию, его стоимость вычитается из синастрии.</p>
     </div>
     </div></details>
@@ -1201,6 +1240,8 @@
     <details><summary>Чем это отличается от работы с психологом? <span class="plus">+</span></summary><div class="answer">Психолог идёт к вам через ваш рассказ — долгий и ценный путь. Карта показывает структуру сразу: почему вы устроены именно так. Это не замена терапии, а оптика, которая экономит годы догадок.</div></details>
     <details><summary>Чем Код взаимности отличается от синастрии? <span class="plus">+</span></summary><div class="answer">Код взаимности — чтобы на раннем этапе понять, подходите ли вы друг другу и насколько это ваше: я накладываю его карту на вашу и смотрю, как он влияет на вас. Синастрия — для отношений с историей: обе карты полностью, кто вы друг для друга во всех сферах жизни. <a href="otnosheniya.html" style="color:var(--accent)">Подробно — на странице «Отношения»</a>.</div></details>
     <details><summary>Нужно ли его время рождения и согласие? <span class="plus">+</span></summary><div class="answer">Для Кода взаимности согласие не нужно, а его время желательно: с ним разбор намного точнее. Без времени мы смотрим общий коктейль его энергий и то, как он влияет на вас. Ваше точное время нужно обязательно. Для синастрии нужно точное время рождения обоих.</div></details>
+    <details><summary>Чем разбор не является? <span class="plus">+</span></summary><div class="answer">Разбор не заменяет врача и психотерапевта. Он не предсказывает судьбу и не принимает решений за вас. Это оптика: вы яснее видите себя и своё время, а решения остаются вашими.</div></details>
+    <details><summary>Сколько ждать и как оплатить? <span class="plus">+</span></summary><div class="answer">Диагностика приходит быстрее, большой разбор — за 5–7 дней. Ссылку на оплату я присылаю лично, когда мы обсудим ваш вопрос. Работа глубокая, больших разборов в неделю у меня немного, поэтому запись иногда уходит вперёд.</div></details>
     <details><summary>Это конфиденциально? <span class="plus">+</span></summary><div class="answer">Полностью. Всё, что вы доверяете в разборе, остаётся между нами.</div></details>
     <p class="contact" style="margin-top:2rem">Не нашли свой вопрос — <a href="metod.html#voprosy">ещё ответы на странице «Метод» →</a>, <a href="https://vk.ru/topic-239613388_68147030">полная версия ответов в сообществе →</a> или просто напишите мне.</p>
   </div>
@@ -1213,6 +1254,15 @@
     <p>С неё начинается любая работа со мной. Вы рассказываете, что болит, — я смотрю вашу карту и записываю личный подкаст: что с вами происходит, откуда это растёт и какой разбор вам действительно нужен. А что делать дальше — <b>решаете вы</b>.</p>
     <p>Я не напоминаю и не тороплю — не потому, что мне всё равно, а потому что ваше решение должно остаться вашим. <b>Но и не исчезаю:</b> решили — напишите, и мы продолжим с того же места.</p>
     <p class="apex" style="display:inline-block;text-align:left">Право сказать «нет» — это то, что делает ваше «да» по-настоящему вашим.<br><span style="font-size:.86em">Я не побегу за вами. И это, честно, лучшее, что я могу для вас сделать.</span></p>
+    <div class="howto">
+      <p class="contact-label">Как записаться</p>
+      <ol class="howto-l">
+        <li><b>Напишите мне</b><span>в Telegram или ВКонтакте — где вам удобнее.</span></li>
+        <li><b>Пришлите дату, время и место рождения</b><span>и ваш вопрос — своими словами, как есть.</span></li>
+        <li><b>Я лично пришлю ссылку на оплату</b><span>без автоворонок и ботов.</span></li>
+        <li><b>Получите свой разбор</b><span>диагностика приходит быстрее, большой разбор — за 5–7 дней.</span></li>
+      </ol>
+    </div>
     <p class="contact-label">Написать можно там, где вам удобнее:</p>
     <div class="cta-row" style="justify-content:center">
       <a class="btn btn-primary" href="https://t.me/EkaterinaVymenko">Написать в Telegram</a>
@@ -1328,6 +1378,20 @@
   window.addEventListener('scroll',f,{passive:true});f();
   b.addEventListener('click',function(e){e.preventDefault();pick.open=true;
     var n=document.querySelector('.nav');window.scrollTo({top:window.scrollY+pick.getBoundingClientRect().top-(n?n.offsetHeight:64)-16,behavior:'smooth'});});
+})();
+</script>
+<script>
+(function(){var v=document.getElementById('golos');if(!v)return;var a=v.querySelector('audio'),b=v.querySelector('.v-play'),r=v.querySelector('.v-range'),t=v.querySelector('.v-time'),sp=v.querySelectorAll('.v-speed button'),rate=1,drag=false;
+function f(x){x=Math.max(0,Math.floor(x||0));return Math.floor(x/60)+':'+('0'+x%60).slice(-2)}
+function upd(){var d=a.duration||106;if(!drag)r.value=a.currentTime/d*1000;t.textContent=f(a.currentTime)+' / '+f(d)}
+b.addEventListener('click',function(){if(a.paused){a.playbackRate=rate;a.play()}else a.pause()});
+a.addEventListener('play',function(){v.classList.add('playing');b.setAttribute('aria-label','Пауза')});
+a.addEventListener('pause',function(){v.classList.remove('playing');b.setAttribute('aria-label','Слушать')});
+a.addEventListener('ended',function(){a.currentTime=0;upd()});
+a.addEventListener('timeupdate',upd);a.addEventListener('loadedmetadata',upd);
+r.addEventListener('input',function(){drag=true;var d=a.duration||106;t.textContent=f(r.value/1000*d)+' / '+f(d)});
+r.addEventListener('change',function(){var d=a.duration;if(d){a.currentTime=r.value/1000*d}else{a.addEventListener('loadedmetadata',function h(){a.currentTime=r.value/1000*a.duration;a.removeEventListener('loadedmetadata',h)});a.load()}drag=false});
+sp.forEach(function(x){x.addEventListener('click',function(){rate=parseFloat(x.dataset.r);a.playbackRate=rate;sp.forEach(function(y){y.classList.toggle('on',y===x)})})});
 })();
 </script>
 </body>
